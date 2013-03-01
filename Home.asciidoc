@@ -153,7 +153,6 @@ Then Repo Man would load the file *elements/pluginevents/myEvent.php*
     'priority' => 0,
     'propertyset' => 0,
  ),'',true,true);
- 
  return $event;
 
 ... I'm trying to figure out if there's any existing convention for this... it's much more convenient to list all events attached to a plugin in a single file.  However that approach is more limited if you ever wanted to have Repo Man slurp up _all_ defined objects inside of the elements folder.  In that case, it'd be better to have one file per object.
