@@ -184,7 +184,7 @@ For a list of attributes available to all objects, see the modx.mysql.schema.xml
 
 == Using Repo Man on one of your Existing Projects ==
 
-Often developers don't think about version control until after they've done some tinkering.  At some point they realize that they want to get organized and release their code as a MODX package, so they ask "How can I bringing my current project under version control as easily as possible?"
+Often developers don't think about version control until after they've done some tinkering.  At some point they realize that they want to get organized and release their code as a MODX package, so they ask "How can I bring my current project under version control as easily as possible?"
 
 It's possible at some point that I will build and export tool... but for now, the requirements are to do the following:
 
