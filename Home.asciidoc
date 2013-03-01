@@ -61,13 +61,13 @@ These are the most important objects since they can be static: they live on the 
 
 == File Names and Contents ==
 
-In order to store more object attributes inside a single file, Repo Man relies on comment blocks similar to PHPDoc (http://en.wikipedia.org/wiki/PHPDoc).  In this way, Repo Man promotes better coding practices because developers are rewarded by including additional information in their comments!
+In order to store more object attributes inside a single file, Repo Man relies on parameters in comment blocks with a syntax similar to PHPDoc (http://en.wikipedia.org/wiki/PHPDoc) or to MODX bindings (http://rtfm.modx.com/display/revolution20/Bindings).  In this way, Repo Man promotes better coding practices because developers are rewarded by including additional information in their comments!
 
 The following conventions are followed when creating elements inside of MODX.
 
 1. The default name of an object comes from its file name (stripped of any extension).  E.g. *mychunk.chunk.html* would be named "mychunk" in the database.
 2. The content of the object is by default the contents of the file.
-3. Any other attribute should be prepended with the @ symbol and exist within a comment block.
+3. Any other attribute should be prepended with the @ symbol and exist within the first comment block.
 
 === Example Snippet ===
 
