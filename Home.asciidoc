@@ -28,11 +28,9 @@ A repo should contain the following directories:
 * assets -- contains any files/directories destined for the assets directory, accessible via http.
 * core -- contains any files/directories destined for the MODX core directory.
 
-=== core ===
+=== core/components/{package_name}/elements/ ===
 
-The core directory follows this naming convention: core/components/{package_name}
-
-The subdirectories here are commonly controllers, docs, elements, lexicon, model, processors, etc. but of most interest to developers wishing to sync MODX with their local repository is the elements folder.  
+The subdirectories inside of core/components/{package_name}/ are commonly controllers, docs, elements, lexicon, model, processors, etc. but of most interest to developers wishing to sync MODX with their local repository is the elements folder.  
 
 Repo Man expects directories inside of *elements/* to have names corresponding to MODX objects (optionally omitting the "mod" prefix).  So a directory named "propertysets" would contain "modPropertySet" objects, or a directory named "templatevar" would contain "modTemplateVar" objects. Most commonly, the *elements/* folder contains the following sub-directories:
 
