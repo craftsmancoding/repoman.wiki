@@ -85,15 +85,14 @@ Here's what a Snippet might look like when stored inside your local repository:
  *
  * @name MySnippet
  * @description Here is my snippet
- * @static 1
  */
  print 'Hello world!';
 
-By setting the @static property to 1 (true), we are saying that we want this Snippet to reference a static file when it is installed via a package.  When Repo Man is interacting with your raw code base, it will always read snippets as static files.
+This kind of comment block should be familiar to anyone who has had to write comments following the PHPDoc standards (or its relatives).  It helps make your code more readable!
 
 === Example Chunk ===
 
-The PHPDoc comment block is familiar to anyone with much development experience.  Repo Man relies on similar comment blocks inside of HTML Chunks.  Here is what a Chunk might look like as stored inside your local repository:
+Repo Man relies on similar comment blocks inside of HTML Chunks.  Here is what a Chunk might look like as stored inside your local repository:
 
 *mychunk.chunk.html*
 
@@ -101,10 +100,13 @@ The PHPDoc comment block is familiar to anyone with much development experience.
  @name MyChunk
  @description This is my description
  @category My Category
+ @static 1
  -->
  Here is the content of my chunk.
 
-The HTML comments are stripped when the Chunks are packaged.  
+By setting the @static property to 1 (true), we are saying that we want this Chunk to reference a static file _when it is installed via a package_.  When Repo Man is interacting with your raw code base, it will always read Chunks as static files.
+
+The HTML comments are stripped when the Chunks are packaged.
 
 === Example Plugin ===
 
