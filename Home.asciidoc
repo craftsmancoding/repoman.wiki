@@ -6,7 +6,7 @@ Repo Man is a package for MODX Revolution (http://modx.com/) that makes it easie
 
 This package has the following goals:
 
-1. Implement a folder structure and naming convention that will keep your project repositories so well organized that Repo Man will know how all of the pieces fit together _without you having to install a package_.  Simply follow Repo Man's conventions, and MODX will reference the files in your local repository.
+1. Implement a consistent folder structure and naming convention that will keep your project repositories so well organized that Repo Man will know how all of the pieces fit together _without you having to install a package_.
 
 2. Create transport packages on demand via a single unchanging build.transport.php build script: all you need to do is follow Repo Man's conventions.
 
@@ -63,7 +63,7 @@ These are the most important objects since they can be static: they live on the 
 
 == File Names and Contents ==
 
-In order to store more object attributes inside a single file, Repo Man relies on parameters in comment blocks with a syntax similar to PHPDoc (http://en.wikipedia.org/wiki/PHPDoc) or to MODX bindings (http://rtfm.modx.com/display/revolution20/Bindings).  In this way, Repo Man promotes better coding practices because developers are rewarded by including additional information in their comments!
+In order to store more object attributes inside a single file, Repo Man relies on parameters in comment blocks   (a.k.a. "Doc Blocks") with a syntax similar to PHPDoc (http://en.wikipedia.org/wiki/PHPDoc) or to MODX bindings (http://rtfm.modx.com/display/revolution20/Bindings).  In this way, Repo Man promotes better coding practices because developers are rewarded by including additional information in their comments!
 
 The following conventions are followed when creating elements inside of MODX.
 
@@ -200,3 +200,11 @@ It's possible at some point that I will build and export tool... but for now, th
 1. Copy one of the sample project folders into your web root.
 2. From the MODX manager, point Repo Man at this folder.
 3. Sync the folder using Repo Man: new MODX elements will be created, sourcing the content from files in your local repository.
+
+== Retrofit Existing Projects to be Compatible with Repo Man ==
+
+Some projects out there may only require modest tweaking to be compatible with Repo Man; others may require more serious re-organization.  Just remember Repo Man's goals: keep your files and folders consistently organized and well documented.  The process of retrofitting an existing project to be compatible with Repo Man generally requires 3 things:
+
+1. Adding Doc Blocks to Chunks, Snippets, Plugins, etc.
+2. Organize the folder structure so that objects are stored in the correct folders.
+3. Replace the build script with Repo Man's build script: this will ensure that the folder structure and doc blocks are interpreted correctly.
