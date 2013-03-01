@@ -20,7 +20,7 @@ When you tell Repo Man the folder where your local repository lives, it scans th
 
 The important distinction here is that when you install code via a MODX transport package, the code gets installed in various places and it no longer is easy to edit or version.  It's as if you had stamped it with a big seal saying "Warranty Void if Seal Removed". 
 
-Repo Man offers a sync functionality: it's common that you may add new files or objects to your project.  All you need to do to bring those files online inside the MODX manager is tell Repo Man to sync your local repository, and it will pull in your changes, similar in concept to executing a "git pull" or "svn update" command.
+Repo Man offers a sync functionality: it's common that you may add new files to your project's repository.  All you need to do to bring those files online inside the MODX manager is tell Repo Man to sync your local repository, and it will pull in your changes, similar in concept to executing a "git pull" or "svn update" command.
 
 == Who Should Download this ==
 
