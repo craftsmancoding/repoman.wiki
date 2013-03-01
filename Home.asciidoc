@@ -24,7 +24,9 @@ Repo Man offers a sync functionality: it's common that you may add new files or 
 
 == Who Should Download this ==
 
-You package is useful to developers who are looking to develop MODX packages using Git (or any other version control software).  It is also useful for developers who are looking to fork existing MODX repositories and make their own contributions: Repo Man makes the development process easier.
+Repo Man is useful to developers who are looking to develop MODX packages using Git (or any other version control software) and release them to the public (http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repo Man makes the development process easier.
+
+If you are not a developer or you are not using versioning software, then you have no need of Repo Man.
 
 = Conventions =
 
@@ -42,7 +44,13 @@ A repo often contains the following directories:
 
 The subdirectories inside of core/components/$package_name/ are commonly controllers, docs, elements, lexicon, model, processors, etc. but of most interest to developers wishing to sync MODX with their local repository is the elements folder.  
 
-Repo Man expects directories inside of *elements/* to have names corresponding to MODX objects (optionally omitting the "mod" prefix).  So a directory named "propertysets" would contain "modPropertySet" objects, or a directory named "templatevar" would contain "modTemplateVar" objects. Most commonly, the *elements/* folder contains the following sub-directories:
+Repo Man expects directories inside of *elements/* to have names corresponding to MODX objects.  
+
+* Directory names may omit the "mod" prefix from the object names.
+* Directory names are plural, e.g. "snippets" not "snippet". 
+* Directory names are lowercase.
+
+If you prepend "mod" to a directory name and remove the trailing "s", you should end up with a MODX object name.  So a directory named "propertysets" would contain "modPropertySet" objects, or a directory named "templatevar" would contain "modTemplateVar" objects. Most commonly, the *elements/* folder contains the following sub-directories:
 
 * chunks
 * plugins
@@ -53,7 +61,7 @@ These are the most important objects since they can be static: they live on the 
 
 == File Names and Contents ==
 
-In order to store more object attributes inside a single file, Repo Man relies on comment blocks to declare additional attributes using conventions similar to PHPDoc (http://en.wikipedia.org/wiki/PHPDoc).  In this way, Repo Man promotes better coding practices because developers are rewarded by including additional information in their comments!
+In order to store more object attributes inside a single file, Repo Man relies on comment blocks similar to PHPDoc (http://en.wikipedia.org/wiki/PHPDoc).  In this way, Repo Man promotes better coding practices because developers are rewarded by including additional information in their comments!
 
 The following conventions are followed when creating elements inside of MODX.
 
@@ -61,8 +69,33 @@ The following conventions are followed when creating elements inside of MODX.
 2. The content of the object is by default the contents of the file.
 3. Any other attribute should be prepended with the @ symbol and exist within a comment block.
 
-*mychunk.chunk.html*
+=== Example Snippet ===
 
+Here's what a Snippet might look like when stored inside your local repository:
+
+*mysnippet.snippet.php*
+
+ <?php
+ /**
+ * MySnippet
+ *
+ * You can describe things normally up here, giving usage examples, etc. 
+ * The only thing that will trigger Repo Man to behave in a special way 
+ * are the properties defined using the "@" notation, like the following:
+ *
+ * @name MySnippet
+ * @description Here is my snippet
+ * @static 1
+ */
+ print 'Hello world!';
+
+By setting the @static property to 1 (true), we are saying that we want this Snippet to reference a static file when it is installed via a package.  When Repo Man is interacting with your raw code base, it will always read snippets as static files.
+
+=== Example Chunk ===
+
+The PHPDoc comment block is familiar to anyone with much development experience.  Repo Man relies on similar comment blocks inside of HTML Chunks.  Here is what a Chunk might look like as stored inside your local repository:
+
+*mychunk.chunk.html*
 
  <!--
  @name MyChunk
@@ -71,27 +104,11 @@ The following conventions are followed when creating elements inside of MODX.
  -->
  Here is the content of my chunk.
 
+The HTML comments are stripped when the Chunks are packaged.  
 
-The same style of comment block is used inside of Snippets and Plugins -- this should be a familiar syntax to anyone who has used JavaDoc or PHPDoc syntax:
+=== Example Plugin ===
 
-*mysnippet.snippet.php*
-
- <?php
- /**
- * MySnippet
- *
- * You can describe things normally up here, giving usage examples, the MODX version this 
- * was tested under, etc.  The only thing the sync functionality cares about are the properties
- * defined using the "@" notation.
- *
- * @name MySnippet
- * @description Here is my snippet
- * @static 1
- */
- print 'Hello world!';
-
-
-Things get slightly more complex when you use Plugins since they require related objects (Events). Notice the @PluginEvents parameter below.  It uses a simple comma-separated list to reference events.
+Things get slightly more complex when you use Plugins since they require related objects (i.e. Events). Notice the @PluginEvents parameter below.  It uses a simple comma-separated list to reference events.
 
 *myplugin.plugin.php*
 
@@ -109,10 +126,35 @@ Things get slightly more complex when you use Plugins since they require related
 
 So the simple rendering of the PluginEvents should be obvious: the plugin is tied to those events.  But what if you needed to set more information, e.g. the priority or propertyset?  Then you must define those parameters in one of two ways:
 
-* In-line JSON
+==== In-line JSON ====
 
-* Via a PHP file stored in elements/pluginevents/
+If you wish, you can supply a JSON encoded array as an argument to your @PluginEvents parameter.  This has the benefit of keeping everything in one place, but it is hard to fit it on one line (remember: Repo Man reads only 1 line per parameter) and it's easy to make a mistake in the syntax.  Here's what it might look like:
 
+ * @PluginEvents [{"event":"OnBeforeDocFormSave","priority":"10"},{"event":"OnCacheUpdate","priority":"5"}]
+
+The attributes referenced in the JSON array correspond exactly to the attributes available to a modPluginEvent object.
+
+==== Via a PHP file stored in elements/pluginevents/ ====
+
+It's also possible to reference another PHP file containing the settings you wish.  Since this parameter describes a modPluginEvent object, then Repo Man will look inside the *elements/pluginevents/* directory for a file matching the parameter given.
+
+For example, if the parameter was defined like this:
+
+ * @PluginEvents myEvent
+
+Then Repo Man would load the file *elements/pluginevents/myEvent.php* 
+
+ <?php
+ $event = $modx->newObject('modPluginEvent');
+ $event->fromArray(array(
+    'event' => 'OnPageNotFound',
+    'priority' => 0,
+    'propertyset' => 0,
+ ),'',true,true);
+ 
+ return $event;
+
+... I'm trying to figure out if there's any existing convention for this... it's much more convenient to list all events attached to a plugin in a single file.  However that approach is more limited if you ever wanted to have Repo Man slurp up _all_ defined objects inside of the elements folder.  In that case, it'd be better to have one file per object.
 
 
 == Important things to note: ==
