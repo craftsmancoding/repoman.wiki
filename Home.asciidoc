@@ -22,6 +22,14 @@ The important distinction here is that when you install code via a MODX transpor
 
 Repo Man offers a sync functionality: it's common that you may add new files to your project's repository.  All you need to do to bring those files online inside the MODX manager is tell Repo Man to sync your local repository, and it will pull in your changes, similar in concept to executing a "git pull" or "svn update" command.
 
+Repo Man also will create 2 system settings to allow for overrides of the MODX *core_path* and *assets_path* system settings. 
+
+Inside your code, you will need to allow for this override to take effect any time you reference a file path, e.g.:
+
+ require_once $modx->getOption(
+    'my_pkg.core_path',null,$modx->getOption('core_path',null,MODX_CORE_PATH).'components/my_pkg/'
+ ).'model/my_pkg/some.class.php';
+
 == Who Should Download this ==
 
 Repo Man is useful to MODX developers who versioning their packages using Git (or any other version control software) and releasing them to the public (http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repo Man makes the development process easier.
@@ -207,4 +215,5 @@ Some projects out there may only require modest tweaking to be compatible with R
 
 1. Adding Doc Blocks to Chunks, Snippets, Plugins, etc.
 2. Organize the folder structure so that objects are stored in the correct folders.
-3. Replace the build script with Repo Man's build script: this will ensure that the folder structure and doc blocks are interpreted correctly.
+3. Replace any hard-coded paths to the MODX core or assets folders with options that allow for overrides.
+4. Replace the build script with Repo Man's build script: this will ensure that the folder structure and doc blocks are interpreted correctly.
