@@ -1,16 +1,18 @@
 = Repo Man for MODX Revolution =
 
+Repo Man is a package for MODX Revolution (http://modx.com/) that makes it easier for developers to develop MODX packages or contribute to existing MODX projects.
+
 == Goals ==
 
 This package has the following goals:
 
-# Implement a folder structure and naming convention that will keep project repositories so well organized that Repo Man will know how all of the pieces fit together _without you having to install a package_.
+1. Implement a folder structure and naming convention that will keep project repositories so well organized that Repo Man will know how all of the pieces fit together _without you having to install a package_.
 
-# On demand, create uncached static elements inside of MODX whose sources are the files in your package's local repository.
+2. On demand, create uncached static elements inside of MODX whose sources are the files in your package's local repository.
  
-# Create transport packages on demand via a single unchanging build.transport.php build script: all you need to do is follow Repo Man's conventions.
+3. Create transport packages on demand via a single unchanging build.transport.php build script: all you need to do is follow Repo Man's conventions.
 
-# Make it simple for other developers to download your project and contribute to it: all they need to do is clone your project, then sync it will Repo Man.
+4. Make it simple for other developers to download your project and contribute to it: all they need to do is clone your project, then sync it will Repo Man.
 
 == What Does it Do ==
 
@@ -19,6 +21,10 @@ When you tell Repo Man the folder where your local repository lives, it scans th
 The important distinction here is that when you install code via a MODX transport package, it is not stored in a way that allows for easy editing or versioning.  Although a package deploys your code in a predictable manner, it no longer is easily editable.  It's as if you had stamped it with a big seal saying "Warranty Void if Seal Removed". 
 
 Repo Man offers a sync functionality: it's common that you may add new files or objects to your project.  All you need to do to bring those files online inside the MODX manager is tell Repo Man to sync your local repository, and it will pull in your changes.
+
+== Who Should Download this ==
+
+You package is useful to developers who are looking to develop MODX packages using Git (or any other version control software).  It is also useful for developers who are looking to fork existing MODX repositories and make their own contributions: Repo Man makes the development process easier.
 
 = Conventions =
 
@@ -51,9 +57,9 @@ In order to store more object attributes inside a single file, Repo Man relies o
 
 The following conventions are followed when creating elements inside of MODX.
 
-# The default name of an object comes from its file name (stripped of any extension).  E.g. *mychunk.chunk.html* would be named "mychunk" in the database.
-# The content of the object is by default the contents of the file.
-# Any other attribute should be prepended with the @ symbol and exist within a comment block.
+1. The default name of an object comes from its file name (stripped of any extension).  E.g. *mychunk.chunk.html* would be named "mychunk" in the database.
+2. The content of the object is by default the contents of the file.
+3. Any other attribute should be prepended with the @ symbol and exist within a comment block.
 
 *mychunk.chunk.html*
 
