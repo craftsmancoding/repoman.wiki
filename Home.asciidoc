@@ -160,9 +160,11 @@ Then Repo Man would load the file *elements/pluginevents/myEvent.php*
 
 == Important things to note: ==
 
-1. Attributes must be on one line: the string is terminated by a newline character.
-2. Some attributes are technically integer foreign keys (such as "category"), but strings are allowed for convenience.  In the example above, a category named "My Category" would be created if it did not exist already, and its primary key would be referenced when the actual object was created.
-3. HTML comment-blocks are stripped when the packages are created.  These comment blocks exist only in the Git repo and are not deployed.
-4. When a local repository is synced, all the elements created inside MODX are static: they reference the master file inside the local repository because that's what you need in order to develop.  If you wish the deployed package to reference a static version of the file, simply declare the @static property in your comment block and set it to 1 (true).  The path to the file when your package is deployed and installed will correctly reference the file inside the MODX core.
+1. Attributes names begin with "@" and match the attribute names available to a given MODX object.
+2. White space and asterisks preceding the attribute names are ignored.
+3. Attributes values must be on one line: the string is terminated by a newline character.
+4. Some attributes are technically integer foreign keys (such as "category"), but strings are allowed for convenience.  In the example above, a category named "My Category" would be created if it did not exist already, and its primary key would be referenced when the actual object was created.
+5. HTML comment-blocks are stripped when the packages are created.  These comment blocks exist only in the Git repo and are not deployed.
+6. When a local repository is synced, all the elements created inside MODX are static: they reference the master file inside the local repository.  If you wish the deployed package to reference a static version of the file, simply declare the @static property in your comment block and set it to 1 (true).  The path to the file when your package is deployed and installed will correctly reference the file inside the MODX core.
 
 For a list of attributes available to all objects, see the modx.mysql.schema.xml.
