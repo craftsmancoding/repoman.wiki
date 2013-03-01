@@ -22,7 +22,11 @@ The important distinction here is that when you install code via a MODX transpor
 
 Repo Man offers a sync functionality: it's common that you may add new files to your project's repository.  All you need to do to bring those files online inside the MODX manager is tell Repo Man to sync your local repository, and it will pull in your changes, similar in concept to executing a "git pull" or "svn update" command.
 
-Repo Man also will create 2 system settings to allow for package-level overrides of the MODX *core_path* and *assets_path* system settings. 
+Repo Man also will create 3 system settings to allow for package-level overrides of the MODX *core_path*, *assets_path*, and *assets_url* system settings:
+
+* package_name.core_path
+* package_name.assets_path
+* package_name.assets_url
 
 Inside your code, you will need to allow for this override to take effect any time you reference a file path, e.g.:
 
