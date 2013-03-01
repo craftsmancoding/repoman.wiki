@@ -22,13 +22,13 @@ The important distinction here is that when you install code via a MODX transpor
 
 Repo Man offers a sync functionality: it's common that you may add new files to your project's repository.  All you need to do to bring those files online inside the MODX manager is tell Repo Man to sync your local repository, and it will pull in your changes, similar in concept to executing a "git pull" or "svn update" command.
 
-Repo Man also will create 2 system settings to allow for overrides of the MODX *core_path* and *assets_path* system settings. 
+Repo Man also will create 2 system settings to allow for package-level overrides of the MODX *core_path* and *assets_path* system settings. 
 
 Inside your code, you will need to allow for this override to take effect any time you reference a file path, e.g.:
 
- require_once $modx->getOption(
-    'my_pkg.core_path',null,$modx->getOption('core_path',null,MODX_CORE_PATH).'components/my_pkg/'
- ).'model/my_pkg/some.class.php';
+ require_once $modx->getOption('my_pkg.core_path',null,MODX_CORE_PATH).'components/my_pkg/model/my_pkg/some.class.php';
+
+Your package does not need to create a *my_pkg.core_path* system setting: in normal usage, this will safely fall back to the MODX_CORE_PATH.  However, on your development server, Repo Man will create these system settings and point them to your local repository.
 
 == Who Should Download this ==
 
@@ -215,5 +215,6 @@ Some projects out there may only require modest tweaking to be compatible with R
 
 1. Adding Doc Blocks to Chunks, Snippets, Plugins, etc.
 2. Organize the folder structure so that objects are stored in the correct folders.
-3. Replace any hard-coded paths to the MODX core or assets folders with options that allow for overrides.
-4. Replace the build script with Repo Man's build script: this will ensure that the folder structure and doc blocks are interpreted correctly.
+3. Replace any hard-coded paths used by *include* or *require* statements with variations that allow for overrides. 
+4. Replace any instances of the "core_path" or "assets_path" placeholders in your chunks or templates with alternatives that allow for overrides.
+5. Replace the build script with Repo Man's build script: this will ensure that the folder structure and doc blocks are interpreted correctly.
