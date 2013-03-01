@@ -4,15 +4,13 @@
 
 This package has the following goals:
 
-1. Allow developers of MODX packages to easily store all of a project's files in a single directory so it can be easily versioned using Git.
+# Implement a folder structure and naming convention that will keep project repositories so well organized that Repo Man will know how all of the pieces fit together _without you having to install a package_.
 
-2. Implement a logical and extendible folder structure and naming convention that will keep projects so well organized that Repo Man will know how all of its pieces fit together without you having to install a package.
-
-3. On demand, create uncached static elements inside of MODX whose sources are the files in your local repository(ies).
+# On demand, create uncached static elements inside of MODX whose sources are the files in your package's local repository.
  
-4. Create transport packages on demand via a single unchanging build.transport.php build script: all you need to do is follow Repo Man's conventions.
+# Create transport packages on demand via a single unchanging build.transport.php build script: all you need to do is follow Repo Man's conventions.
 
-5. Make it simpler for other developers to download your project and contribute to it.
+# Make it simple for other developers to download your project and contribute to it: all they need to do is clone your project, then sync it will Repo Man.
 
 == What Does it Do ==
 
