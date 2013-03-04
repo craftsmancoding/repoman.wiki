@@ -50,7 +50,7 @@ The conventions expected by this package attempts to follow the conventions alre
 
 A repo often contains the following directories:
 
-* _build -- _(required)_ contains the build script and any configuration details about the package, e.g. its name and version.
+* \_build -- _(required)_ contains the build script and any configuration details about the package, e.g. its name and version.
 * assets --  contains any files/directories destined for the assets directory, accessible via http.
 * core -- contains any files/directories destined for the MODX core directory.
 
