@@ -36,7 +36,7 @@ Your package does not need to create a *my_pkg.core_path* system setting: in nor
 
 == Who Should Download this ==
 
-Repo Man is useful to MODX developers who versioning their packages using Git (or any other version control software) and releasing them to the public (http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repo Man makes the development process easier.
+Repo Man is useful to MODX developers who version their packages with Git (or any other version control software) and who are releasing them to the public (http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repo Man makes the development process easier.
 
 Repo Man should only need to be installed in MODX development environments.  It is not intended to be used on production sites.
 
