@@ -140,23 +140,15 @@ Things get slightly more complex when you use Plugins since they require related
  */
  print 'Hello world!';
 
-So the simple rendering of the PluginEvents should be obvious: the plugin is tied to those events.  But what if you needed to set more information, e.g. the priority or propertyset?  Then you must define those parameters in one of two ways:
+So the simple rendering of the PluginEvents should be obvious: the plugin is tied to those events.  But what if you needed to set more information, e.g. the priority or propertyset?  Then you must define those parameters as a separate object.
 
-==== In-line JSON ====
+==== Object stored in elements/pluginevents/ ====
 
-If you wish, you can supply a JSON encoded array as an argument to your @PluginEvents parameter.  This has the benefit of keeping everything in one place, but it is hard to fit it on one line (remember: Repo Man reads only 1 line per parameter) and it's easy to make a mistake in the syntax.  Here's what it might look like:
-
- @PluginEvents [{"event":"OnBeforeDocFormSave","priority":"10"},{"event":"OnCacheUpdate","priority":"5"}]
-
-The attributes referenced in the JSON array correspond exactly to the attributes available to a modPluginEvent object.
-
-==== Via a PHP file stored in elements/pluginevents/ ====
-
-It's also possible to reference another PHP file containing the settings you wish.  Since this parameter describes a modPluginEvent object, then Repo Man will look inside the *elements/pluginevents/* directory for a file matching the parameter given.
+Instead of simply listing the events a plugin is tied to, it's also possible to reference another PHP file containing the settings you wish.  Since this parameter describes a modPluginEvent object, then Repo Man will look inside the *elements/pluginevents/* directory for a file matching the parameter given.
 
 For example, if the parameter was defined like this:
 
- @PluginEvents @INCLUDE pluginevents/myEvent.php
+ @PluginEvents myEvent
 
 Then Repo Man would load the file *elements/pluginevents/myEvent.php* 
 
@@ -169,8 +161,6 @@ Then Repo Man would load the file *elements/pluginevents/myEvent.php*
  ),'',true,true);
  return $event;
 
-... I'm trying to figure out if there's any existing convention for this... it's much more convenient to list all events attached to a plugin in a single file.  However that approach is more limited if you ever wanted to have Repo Man slurp up _all_ defined objects inside of the elements folder.  In that case, it'd be better to have one object per file.
-
 
 == Important things to note: ==
 
@@ -181,7 +171,7 @@ Then Repo Man would load the file *elements/pluginevents/myEvent.php*
 5. HTML comment-blocks are stripped when the packages are created.  These comment blocks exist only in the Git repo and are not deployed.
 6. When a local repository is synced, all the elements created inside MODX are static whenever possible: they reference the master file inside the local repository.  If you wish the deployed package to reference a static version of the file, simply declare the @static property in your comment block and set it to 1 (true).  The path to the file when your package is deployed and installed will correctly reference the file inside the MODX core.
 7. Repo Man only evaluates the first comment block in each file.
-8. Due to conventions, some attributes in the comment blocks are ignored.  They are: @param, @return.
+8. Due to conventions, some attributes in the comment blocks are ignored, e.g. @param, @return, @author etc.
 
 For a list of attributes available to all objects, see the modx.mysql.schema.xml.
 
