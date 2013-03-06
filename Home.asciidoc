@@ -6,11 +6,11 @@ Repo Man is a package for MODX Revolution (http://modx.com/) that makes it easie
 
 This package has the following goals:
 
-1. Implement a consistent folder structure and naming convention that will keep your project repositories so well organized that Repo Man will know how all of the pieces fit together _without you having to install a package_.
+1. Implement a consistent folder structure and naming convention that will keep your project repositories so well-organized that Repo Man will know how all of the pieces fit together _without you having to install a package_.  You'll be able to test, edit, and version the same source code without having to copy-and-paste files into or out of MODX.
 
-2. Create transport packages on demand via a single unchanging build.transport.php build script: all you need to do is follow Repo Man's conventions.
+2. Create transport packages via a single unchanging build.transport.php build script: all you need to do is follow Repo Man's conventions.
 
-3. Make it simple for other developers to download your project and contribute to it: all they need to do is clone your project to a directory inside MODX's web root, then sync it will Repo Man.
+3. Make it simple for other developers to download your project and contribute to it: all they need to do is clone your project to a directory inside MODX's web root, then sync it with Repo Man.
 
 Repo Man does not intend to be a "one-size-fits-all" solution: rather it attempts to handle 80% of the use-cases that arise during MODX package development.
 
