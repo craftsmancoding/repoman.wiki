@@ -5,7 +5,7 @@ These are the bread and butter of MODX add-ons, and Repoman will see them if the
 ### Chunks
 
 * **Directory** : elements/chunks/
-* **Filename** : 
+* **Filename** : anything, e.g. x.tpl, mychunk.chunk.html, zzz.php
 * **Contents** : plain text, the main part of the Chunk
 
 Example
@@ -19,6 +19,37 @@ Example
 
 ### Snippets
 
+* **Directory** : elements/snippets/
+* **Filename** : .php files
+* **Contents** : PHP code
+
+Example
+
+    <?php
+    /**
+     * @name MySnippet
+     * @description This is my snippet
+     * @static true
+     */
+    return 'Hello world...';
+
+
 ### Plugins
 
 ### Templates
+
+* **Directory** : elements/templates/
+* **Filename** : anything, e.g. x.tpl, mychunk.template.html, zzz.php
+* **Contents** : plain text, the main part of the Template
+
+Example
+
+    <!--
+    @name One-Column
+    @description My sample template using Bootstrap
+    -->
+    <html>
+    <head>
+      <title>[[*pagetitle]]</title>
+      ...etc...
+
