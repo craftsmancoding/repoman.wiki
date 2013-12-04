@@ -50,7 +50,7 @@ Example
     -->
     <html>
     <head>
-      <title>\[\[*pagetitle\]\]</title>
+      <title>Placeholders here...</title>
       ...etc...
 
 ## System Settings
