@@ -10,12 +10,12 @@ These are the bread and butter of MODX add-ons, and Repoman will see them if the
 
 Example
 
-<!--
-@name MyChunk
-@description This is my chunk
-@static true
- -->
- This is my chunk...
+    <!--
+    @name MyChunk
+    @description This is my chunk
+    @static true
+    -->
+    This is my chunk...
 
 ### Snippets
 
