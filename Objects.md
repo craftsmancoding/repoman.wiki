@@ -50,6 +50,23 @@ Example
     -->
     <html>
     <head>
-      <title>[[*pagetitle]]</title>
+      <title>\[\[*pagetitle\]\]</title>
       ...etc...
 
+## System Settings
+
+You can add system settings to your package -- if Repoman detects that the setting already exists, its value will not be updated.  Other attributes (such as input type) will be updated. 
+
+Use the following format:
+
+## Custom Manager Pages
+
+Custom Manager Pages (CMPs) are created by both a MODX action and a menu.
+
+## Schema Files
+
+Schema files (defining custom database tables) are parsed by Repoman when the package is first loaded and on demand after that.  This is similar to running "migrate".
+
+## Seed Data
+
+Seed data can be optionally loaded into your tables.
