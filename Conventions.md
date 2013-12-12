@@ -1,12 +1,12 @@
-h3. Namespace vs. Repository Name
+### Namespace vs. Repository Name
 
 Namespace is the lowercase version of the Repository name.  E.g. if you clone git@github.com:you/MyPkg.git, the namespace inside of MODX will be "mypkg", so your folders inside of core/components/ and assets/components/ must use the lowercase name.
 
-h3. Package Info
+### Package Info
 
 info.php should contain all your package's info.  Sample coming... this is only required for building a package, not for dev work.
 
-h3. core_path and assets_url
+### core_path and assets_url
 
 Throughout your code, you should never hard-code the MODX_CORE_PATH or the MODX_ASSETS_URL.  Give precedence instead to your package's settings with a prefix of "yourpkg.", then fallback to the MODX defaults. For example:
 
@@ -15,11 +15,11 @@ Throughout your code, you should never hard-code the MODX_CORE_PATH or the MODX_
 
 Be especially vigilant about this if you are using a lot of HTML templates and chunks that reference asset URLs.
 
-h3. Migrations
+### Migrations
 
 Technically, MODX doesn't use migrations, but Repoman lets you manage your custom database tables via a file-naming convention that approximates migrations.
 
-h4. migrations/ special files
+#### migrations/ special files
 
 * install.php
 * uninstall.php
