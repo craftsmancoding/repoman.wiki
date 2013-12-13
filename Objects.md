@@ -1,6 +1,8 @@
 ## Elements
 
-These are the bread and butter of MODX add-ons, and Repoman will see them if they are stored inside your package's core/components/<pkg>/elements directory.  Use the following conventions:
+These are the bread-and-butter of MODX add-ons, and Repoman will see them if they are stored inside your package's core/components/<pkg>/elements directory.  The "elements" directory is special to Repoman: it will parse any documentation blocks (doc-blocks) comments to read attributes.
+
+Use the following conventions:
 
 ### Chunks
 
@@ -35,6 +37,11 @@ Example
 
 
 ### Plugins
+
+* **Directory** : elements/plugins/
+* **Filename** : anything, e.g. x.tpl, mychunk.template.html, zzz.php
+* **Contents** : plain text, the main part of the Template
+
 
 ### Templates
 
