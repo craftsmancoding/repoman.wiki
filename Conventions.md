@@ -15,14 +15,3 @@ Throughout your code, you should never hard-code the MODX_CORE_PATH or the MODX_
 
 Be especially vigilant about this if you are using a lot of HTML templates and chunks that reference asset URLs.
 
-### Migrations
-
-Technically, MODX doesn't use migrations, but Repoman lets you manage your custom database tables via a file-naming convention that approximates migrations.
-
-#### migrations/ special files
-
-* install.php
-* uninstall.php
-* seed.php
-
-Any other file in the migrations directory should be named using the package version number so that the files may be sorted and executed in a given order.  
