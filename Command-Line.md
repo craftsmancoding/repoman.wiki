@@ -20,17 +20,16 @@ Import the elements and objects in the package's directory, but this does not ex
 
 ## Migrate
 
-Run the database migrations defined in the package directory.
+Run the database migrations defined in the package directory.  This does not import or update any of the elements.
 
     php repoman.php migrate /path/to/package $command
 
-### command 
+**command**
 
 * reset - equivalent to running down, then up. 
 * up
-* down - removes 
+* down - removes custom tables.
 
-This does not 
 
 ## Seed
 
@@ -38,7 +37,7 @@ Populate the database with seed data.
 
     php repoman.php seed /path/to/package $datafile
 
-### $datafile (optional)
+**$datafile (optional)**
 
 Optionally, you can specify a datafile.  The default behavior is to iterate over all datafiles.
 
