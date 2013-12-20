@@ -41,4 +41,4 @@ Here is a sample config with the most common attributes:
 * repo_url - url where the versioned code can be viewed downloaded (e.g. github)
 * copyright - 4 digit year
 
-* docblox_reqd - if true, elements without documentation blocks (docblox) will not be imported as MODX objects
+* docblocks_reqd - if true, elements without documentation blocks (docblox) will not be imported as MODX objects
