@@ -1,19 +1,21 @@
 Repoman can be run from the command line by calling the *repoman.php* file with various arguments.
 
+Remember: MODX is considered the "center" of the operations here, e.g. "install" means that the installation happens inside MODX.
+
 ## Install
 
-Install all elements and run all migrations in the package directory.
+Install into MODX all the package elements and run all package migrations.
 
     php repoman.php install /path/to/package
 
 This is equivalent to running the following commands:
 
 * import
-* migrate reset
+* migrate
 
 ## Import
 
-Import the elements and objects in the package's directory, but this does not execute any database migrations.
+Import into MODX all package elements and objects from the package's directory. This does not execute any database migrations.
 
     php repoman.php import /path/to/package
 
@@ -37,7 +39,7 @@ Populate the database with seed data.
 
     php repoman.php seed /path/to/package $datafile
 
-**$datafile (optional)**
+**$datafile (optional basename of the specific seed file)**
 
 Optionally, you can specify a datafile.  The default behavior is to iterate over all datafiles.
 
