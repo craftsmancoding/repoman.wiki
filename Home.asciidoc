@@ -1,6 +1,6 @@
 = Repoman for MODX Revolution =
 
-Repo Man is a package for MODX Revolution (http://modx.com/) that makes it easier for developers to develop MODX packages or contribute to existing MODX projects.  It is coming to take the complexity away!
+Repoman is a package for MODX Revolution (http://modx.com/) that makes it easier for developers to develop their own MODX packages or contribute to existing MODX projects.  It is coming to take the complexity away!
 
 == Goals ==
 
@@ -10,15 +10,17 @@ This package has the following goals:
 
 2. Do away with the _build folder and custom build.transport.php files.  Repoman can create a package out of any project that follows its conventions.
 
-3. Make it simple for other developers to download your project and contribute to it: all they need to do is clone your project to a directory inside MODX's web root, then sync it with Repoman.
+3. Make it simple for other developers to download your project and contribute to it: all they need to do is clone your project to a directory inside MODX's web root, then install the files using Repoman.
 
-Repo Man does not intend to be a "one-size-fits-all" solution: rather it attempts to handle 80% of the use-cases that arise during MODX package development.
+Repoman attempts to handle 80% of the use-cases that arise during MODX package development, so it should be a valuable tool for a majority of MODX developers and packages, but it may not be a perfect fit for every situation.
 
 == What it Does ==
 
-When you tell Repoman the folder where your local repository lives, it scans that directory; then, inside the MODX manager, Repoman creates _static elements_ that reference the files in your local repository.  This allows you to develop more easily without the need to manually copy code back and forth between MODX and your file system.  Once you sync a local repository with Repoman, you should be able to do everything that would be possible had you installed the package via the MODX package manager.  
+=== During Development ===
 
-The important distinction here is that when you install code via a MODX transport package, the code gets installed in various places and it is no longer is easy to edit or bring under version control.  
+When you are developing a MODX Add-On, Repoman helps you keep your code and files _outside_ of MODX and in an organized folder structure so it's easy to keep everything under version control.  This allows you to develop more easily without the need to manually copy code back and forth between MODX and your file system.  Once you sync a local repository with Repoman, you should be able to do everything that would be possible had you installed the package via the MODX package manager.  
+
+The important distinction here is that when you install code via a MODX transport package, the code typically gets installed in 2 or more places and it is no longer is easy to edit it or version it.  
 
 Repoman offers a sync functionality: it's common that you may add new files to your project's repository.  All you need to do to bring those files online inside the MODX manager is tell Repoman to sync your local repository, and it will pull in your changes, similar in concept to executing a "git pull" or "svn update" command.
 
