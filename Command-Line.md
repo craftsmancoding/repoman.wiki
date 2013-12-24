@@ -1,4 +1,4 @@
-Repoman can be run from the command line.
+Repoman can be run from the command line by calling the *repoman.php* file with various arguments.
 
 ## Install
 
