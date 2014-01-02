@@ -1,4 +1,4 @@
-What are DocBlocks?  Inside Repoman, they refer to blocks of documentation, the syntax loosely following those used in [PHPDoc](http://en.wikipedia.org/wiki/PHPDoc#DocBlock).  These blocks are comments in your PHP code (or in your HTML) that use "@" to denote object properties, for example:
+Inside Repoman, "DockBlocks" refer to blocks of documentation, the syntax loosely following those used in [PHPDoc](http://en.wikipedia.org/wiki/PHPDoc#DocBlock).  These blocks are comments in your PHP code (or in your HTML) that use "@" to denote object properties, for example:
 
     <?php
     /**
@@ -54,12 +54,12 @@ Example
 
 Example 
 
-   /**
-    * @name Bloodline
-    * @description Add ?BLOODLINE=1 to your URLs to trigger verbose info to help debug problems, profile speed   issues, and quickly find page components.
-    * @Events OnLoadWebDocument
+    /**
+     * @name Bloodline
+     * @description Add ?BLOODLINE=1 to your URLs to trigger verbose info to help debug problems, profile speed   issues, and quickly find page components.
+     * @events OnLoadWebDocument
 
-The @Events attribute is special: you can include a comma-separated list of events that the Plugin should be attached to.
+The @events attribute is special: you can include a comma-separated list of events that the Plugin should be attached to.
 
 ### Templates
 
@@ -76,3 +76,5 @@ Example
     <head>
       <title>Placeholders here...</title>
       ...etc...
+
+Remember that templates use the "templatename" attribute, not the "name" attribute!
