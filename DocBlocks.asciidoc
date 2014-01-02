@@ -10,13 +10,13 @@ Inside Repoman, "DockBlocks" refer to blocks of documentation, the syntax loosel
 
 Although thorough documentation of your files is encouraged, DocBlocks have a special function only inside MODX Elements: Snippets, Chunks, Templates (and TVs).  When you create a new file inside your repo and you add a DocBlock to it, Repoman can read the DocBlock and import the file as a MODX object.  This saves time and it ensures that your Elements have better documentation.
 
-## Conventions
+== Conventions ==
 
 Only the _first_ comment block is considered when DocBlocks are parsed by Repoman, and certain standard DocBlock parameters are ignored (e.g. @param, @return, @author). 
 
 Other than that, any valid object attribute may be specified, e.g. @property_preprocess for a Snippet or @templatename for a Template.  The most common attributes are shown below.
 
-### Chunks
+=== Chunks ===
 
 * **Directory** : core/components/<pkg>/elements/chunks/
 * **Filename** : anything, e.g. x.tpl, mychunk.chunk.html, zzz.php
@@ -30,7 +30,7 @@ Example
     -->
     This is my chunk...
 
-### Snippets
+=== Snippets ===
 
 * **Directory** : core/components/<pkg>/elements/snippets/
 * **Filename** : .php files
@@ -47,7 +47,7 @@ Example
     return 'Hello world...';
 
 
-### Plugins
+=== Plugins ===
 
 * **Directory** : core/components/<pkg>/elements/plugins/
 * **Filename** : anything, e.g. x.tpl, mychunk.template.html, zzz.php
@@ -61,7 +61,7 @@ Example
 
 The @events attribute is special: you can include a comma-separated list of events that the Plugin should be attached to.
 
-### Templates
+=== Templates ===
 
 * **Directory** : core/components/<pkg>/elements/templates/
 * **Filename** : anything, e.g. x.tpl, mychunk.template.html, zzz.php
@@ -74,7 +74,7 @@ Example
     -->
     <html>
     <head>
-      <title>&#91;&#91;*pagetitle&#93;&#93;</title>
+      <title>[[*pagetitle]]</title>
       ...etc...
 
 Remember that templates use the "templatename" attribute, not the "name" attribute!
