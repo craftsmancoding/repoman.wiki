@@ -14,25 +14,23 @@ Any other file in the migrations directory should be named using the package ver
 * **1.1.0.php** : New feature added 
 * ...etc...
 
+### Version Numbers
 
-
-
-## Usage
-
-When using the Repoman custom manager page (CMP) or the *repoman.php* command-line utility, the following files are executed in order:
-
-* uninstall.php (reset the database state: get a clean slate)
-* install.php (install any modifications)
-* --any version specific files executed here in order--
-* seed.php  (populate the database with sample data)
-
-## Version Numbers
-
-When you name a migration file according to a version number, it is critical that you specify a *fully qualified version number*.  In MODX, this means your version numbers will have 3 numeric regions, e.g. *2.0.0.php* and not "2.php".  This is critical to ensure that the files sort in the correct order. Do not include the release string (e.g. "pl" or "beta") in your migration file names!
+When you name a migration file according to a version number, it is critical that you specify a *fully qualified version number* with 3 numeric regions, e.g. *2.0.0.php* and not "2.php".  This is critical to ensure that the files sort in the correct order. Do not include the release string (e.g. "pl" or "beta") in your migration file names!
 
 Migrations work something like a play list in iTunes: each file represents changes to the database, and it is critical that they be "played back" in order.  If you do not name your files correctly, the list will not sort correctly and your migrations will fail.
 
 When upgrading a package, PHP's version_compare() function is used to compare the version of the previously installed files to the version of the incoming update.  Any migration files that have a version older than incoming version will be ignored.
+
+
+## Development Usage
+
+When using the Repoman custom manager page (CMP) or the *repoman.php* command-line utility to install or migrate your package, the following files are executed in order:
+
+* uninstall.php (reset the database state: get a clean slate)
+* install.php (install any modifications)
+
+This ensures a fresh copy of the database in its most recent state.  If you need to populate the database using sample data, then specify one or more seeds in your config.php (or using the command-line --seeds option).  The version-specific migrations are not evaluated during normal install/migrate operations.
 
 ## Sample install.php
 
@@ -67,3 +65,13 @@ Your uninstall.php is your chance to be polite: remove any custom database table
     $manager->removeObjectContainer('Bliss');
     
     /*EOF*/
+
+## Releasing New Versions
+
+This can get a bit tricky when you start releasing updates to your AddOn and your database changes over time.
+
+When you release your package publicly for the first time, you need to remember its version number because it will be important when you add more migrations later on.  When you release an update to your package that includes some database changes, you'll need to be more careful.  
+
+1. Before you modify your install.php file to include any changes in the new version, make a copy of it and name it after the version number that you first released publicly, e.g. 1.0.0.php.  This file acts as a reference: it describes the state of the database during your first release.
+
+2. Make another migration file named after the version you are working on, e.g. 1.1.0.php.  That's where you will place any code that manipulates the database by adding new tables or columns.
