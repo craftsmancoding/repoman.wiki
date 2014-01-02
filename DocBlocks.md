@@ -74,7 +74,7 @@ Example
     -->
     <html>
     <head>
-      <title>[\[*pagetitle]\]</title>
+      <title>&#91;&#91;*pagetitle&#93;&#93;</title>
       ...etc...
 
 Remember that templates use the "templatename" attribute, not the "name" attribute!
