@@ -4,11 +4,17 @@ Technically, MODX doesn't use [migrations](http://en.wikipedia.org/wiki/Schema_m
 
 Your migrations should live inside core/components/$package/migrations/
 
-* install.php : represents the baseline of your database.  This should include any "seed" data that is necessary for production usage. This file should not be changed after your AddOn has been publicly released: when installing via transport package, this file is only executed during the install.
-* uninstall.php : clear out any custom database tables or modifications.
-* seed.php : for development only!  Repoman will execute this file when it syncs a local development repository.  This file is not executed when building/installing a package, so it should not contain any data destined for production use.
+* **install.php** : represents the baseline of your database for a fresh install.  This should include any "seed" data that is necessary for production usage. This file should not be changed after your AddOn has been publicly released: when installing via transport package, this file is only executed during the install.
+* **uninstall.php** : clear out any custom database tables or modifications.
 
-Any other file in the migrations directory should be named using the package version number so that the files may be sorted and executed in a given order.  
+Any other file in the migrations directory should be named using the package version number so that the files may be sorted and executed in a given order, e.g.
+
+* **1.0.0.php** : first public release!
+* **1.0.1.php** : patch
+* **1.1.0.php** : New feature added 
+* ...etc...
+
+
 
 
 ## Usage
@@ -27,3 +33,37 @@ When you name a migration file according to a version number, it is critical tha
 Migrations work something like a play list in iTunes: each file represents changes to the database, and it is critical that they be "played back" in order.  If you do not name your files correctly, the list will not sort correctly and your migrations will fail.
 
 When upgrading a package, PHP's version_compare() function is used to compare the version of the previously installed files to the version of the incoming update.  Any migration files that have a version older than incoming version will be ignored.
+
+## Sample install.php
+
+    <?php
+    /*------------------------------------------------------------------------------
+    This file is included during package building and during database migration
+    operations.
+    ------------------------------------------------------------------------------*/
+    if (!defined('MODX_CORE_PATH')) {return;}
+    
+    // Follow repoman's conventions here: this code can run in dev mode or in prod mode!
+    $core_path = $modx->getOption('db_bliss.core_path','',MODX_CORE_PATH);
+    
+    $manager = $modx->getManager();
+    $modx->addPackage('bliss',$core_path.'components/db_bliss/model/','myprefix_');
+    $manager->createObjectContainer('Bliss');
+    
+    /*EOF*/
+
+## Sample uninstall.php
+
+Your uninstall.php is your chance to be polite: remove any custom database tables and clean up after yourself.
+
+    <?php
+    if (!defined('MODX_CORE_PATH')) {return;}
+    
+    // Follow repoman's conventions here: this code can run in dev mode or in prod mode!
+    $core_path = $modx->getOption('db_bliss.core_path','',MODX_CORE_PATH);
+    $modx->addPackage('bliss',$core_path.'components/db_bliss/model/','myprefix_');
+    
+    $manager = $modx->getManager();
+    $manager->removeObjectContainer('Bliss');
+    
+    /*EOF*/
