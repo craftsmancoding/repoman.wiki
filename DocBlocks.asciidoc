@@ -18,7 +18,7 @@ Other than that, any valid object attribute may be specified, e.g. @property_pre
 
 === Chunks ===
 
-* **Directory** : core/components/<pkg>/elements/chunks/
+* **Directory** : core/components/<namespace>/elements/chunks/
 * **Filename** : anything, e.g. x.tpl, mychunk.chunk.html, zzz.php
 
 Example
@@ -32,7 +32,7 @@ Example
 
 === Snippets ===
 
-* **Directory** : core/components/<pkg>/elements/snippets/
+* **Directory** : core/components/<namespace>/elements/snippets/
 * **Filename** : .php files
 * **Contents** : PHP code
 
@@ -49,7 +49,7 @@ Example
 
 === Plugins ===
 
-* **Directory** : core/components/<pkg>/elements/plugins/
+* **Directory** : core/components/<namespace>/elements/plugins/
 * **Filename** : anything, e.g. x.tpl, mychunk.template.html, zzz.php
 
 Example 
@@ -63,7 +63,7 @@ The @events attribute is special: you can include a comma-separated list of even
 
 === Templates ===
 
-* **Directory** : core/components/<pkg>/elements/templates/
+* **Directory** : core/components/<namespace>/elements/templates/
 * **Filename** : anything, e.g. x.tpl, mychunk.template.html, zzz.php
 
 Example
