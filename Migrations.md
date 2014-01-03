@@ -2,9 +2,9 @@ Technically, MODX doesn't use [migrations](http://en.wikipedia.org/wiki/Schema_m
 
 ## Special Files
 
-Your migrations should live inside core/components/$package/migrations/
+Your migrations should live inside core/components/<namespace>/migrations/
 
-* **install.php** : represents the baseline of your database for a fresh install.  This should include any "seed" data that is necessary for production usage. This file should not be changed after your AddOn has been publicly released: when installing via transport package, this file is only executed during the install.
+* **install.php** : represents the baseline of your database for a fresh install.  This should include any "seed" data that is necessary for production usage. You should make a copy of this file when you release your AddOn.
 * **uninstall.php** : clear out any custom database tables or modifications.
 
 Any other file in the migrations directory should be named using the package version number so that the files may be sorted and executed in a given order, e.g.
@@ -18,7 +18,7 @@ Any other file in the migrations directory should be named using the package ver
 
 When you name a migration file according to a version number, it is critical that you specify a *fully qualified version number* with 3 numeric regions, e.g. *2.0.0.php* and not "2.php".  This is critical to ensure that the files sort in the correct order. Do not include the release string (e.g. "pl" or "beta") in your migration file names!
 
-Migrations work something like a play list in iTunes: each file represents changes to the database, and it is critical that they be "played back" in order.  If you do not name your files correctly, the list will not sort correctly and your migrations will fail.
+Migrations typically work something like a play list in iTunes: each file represents changes to the database, and it is critical that they be "played back" in order (which is why you need to name them carefully).  However, MODX doesn't really do migrations: it has an ORM, so when you download the PHP code for the latest version of your AddOn, it describes exactly how the database should look -- it has no "memory" of how the ORM PHP classes got to where they are. 
 
 When upgrading a package, PHP's version_compare() function is used to compare the version of the previously installed files to the version of the incoming update.  Any migration files that have a version older than incoming version will be ignored.
 
