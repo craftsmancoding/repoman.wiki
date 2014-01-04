@@ -11,6 +11,8 @@ Or
 
     $assets_url = $modx->getOption('mypkg.assets_url','',MODX_ASSETS_URL);
     print '<link rel="stylesheet" href="'.$assets_url.'components/mypkg/stylesheet.css">';
+    // or in a Chunk:
+    <link rel="stylesheet" href="[[++mypkg.assets_url]]components/mypkg/stylesheet.css">
 
 Be especially vigilant about this if you are using a lot of HTML templates and chunks that reference asset URLs.  You may need to pass this value as a placeholder via [getChunk()](http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.getchunk) or [parseChunk()](http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.parsechunk)
 
