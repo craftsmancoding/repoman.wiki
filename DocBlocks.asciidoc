@@ -1,4 +1,4 @@
-Inside Repoman, "DockBlocks" refer to blocks of documentation, the syntax loosely following those used in [PHPDoc](http://en.wikipedia.org/wiki/PHPDoc#DocBlock).  These blocks are comments in your PHP code (or in your HTML) that use "@" to denote object properties, for example:
+Inside Repoman, "DockBlocks" refer to blocks of documentation, the syntax loosely following those used in http://en.wikipedia.org/wiki/PHPDoc#DocBlock[PHPDoc].  These blocks are comments in your PHP code (or in your HTML) that use "@" to denote object properties, for example:
 
     <?php
     /**
