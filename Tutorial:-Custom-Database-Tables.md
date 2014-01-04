@@ -1,0 +1,1 @@
+Repoman can help you release MODX AddOns that use custom database tables.  These packages are more complicated, so they have their own tutorial here.
