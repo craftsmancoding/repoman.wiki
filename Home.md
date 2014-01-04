@@ -1,0 +1,30 @@
+# Repoman for MODX Revolution
+
+Repoman is a package for MODX Revolution (http://modx.com/) that makes it easier for developers to develop their own MODX packages or contribute to existing MODX projects.  Its goal is to simplify MODX AddOn development and maintainance: no more headaches and steep learning curves writing custom build scripts. It is coming to take back simplicity!
+
+## Why is it Needed?
+
+1. All MODX code is referenced in the database, so adding and updating templates/chunks/snippets requires much patience and click work in the manager GUI.  Repoman's import or install utilities streamlines development by detecting files in your package's directory and creating the necessary MODX records
+
+2. Unlike some systems (e.g. Wordpress), MODX installs AddOn files in _two_ locations (primarily for security): inside "assets" for items that must be web-accessible (images, css, js), and inside "core" for PHP files.  This makes it difficult to keep your project files under version control: Git brings _one_ directory under version control.  Repoman codifies the work-arounds into a consistent pattern so you can keep your package's files in _one_ place while developing.
+
+3. Although extremely useful and flexible, MODX's transport packages are a pain to create.  Repoman eliminates the need for developers to create customized build scripts: just run Repoman's build utility on your project, and a MODX package will be created for you, including any/all MODX objects and custom database tables.
+
+## Who Should Download this
+
+Repoman is useful to MODX developers who version their packages with Git (or any other version control software) and who are releasing them to the public (http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repoman makes the development process easier.
+
+Repoman should only need to be installed in MODX development environments.  It is not intended to be used on production sites.
+
+If you are not a MODX developer or you are not using versioning software, then you have no need of Repoman.
+
+## Conventions
+
+Repman works when you (the developer) follow a few simple https://github.com/craftsmancoding/repoman/wiki/Conventions[Conventions] in your code.  Follow along with one of the Tutorials:
+
+* [Building a New Project](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Building-a-New-Project)
+* [Converting to Repoman](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Converting-to-Repoman)
+* [Gathering MODX Pieces into a Package](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Gathering-MODX-Pieces-into-a-Package)
+* [Custom Database Tables](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Custom-Database-Tables)
+
+See some of the [Wiki Pages](https://github.com/craftsmancoding/repoman/wiki/_pages) to learn more about using Repoman!
