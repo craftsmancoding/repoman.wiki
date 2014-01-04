@@ -1,3 +1,5 @@
+Repoman is able to make MODX Revo development easier when certain conventions are followed.  Some conventions may be new to you, but many of them were inspired by development practices already in common use by the MODX community.  Some of the "conventions" are actually configurable, so check out the configuration options available in the [config.php] file.
+
 ### Constants: core_path, assets_url, and assets_path
 
 Throughout your code, you should never hard-code the MODX_CORE_PATH or the MODX_ASSETS_URL.  Give precedence instead to your package's settings with a prefix of "yourpkg.", then fallback to the MODX defaults. For example:
