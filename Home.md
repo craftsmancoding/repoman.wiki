@@ -1,6 +1,6 @@
 # Repoman for MODX Revolution
 
-Repoman is a package for MODX Revolution (http://modx.com/) that makes it easier for developers to develop their own MODX packages or contribute to existing MODX projects.  Its goal is to simplify MODX AddOn development and maintainance: no more headaches and steep learning curves writing custom build scripts. It is coming to take back simplicity!
+Repoman is a package for [MODX Revolution](http://modx.com/) that makes it easier for developers to develop their own MODX packages or contribute to existing MODX projects.  Its goal is to simplify MODX AddOn development and maintainance: no more headaches and steep learning curves writing custom build scripts. It is coming to take back simplicity!
 
 ## Why is it Needed?
 
@@ -12,7 +12,7 @@ Repoman is a package for MODX Revolution (http://modx.com/) that makes it easier
 
 ## Who Should Download this
 
-Repoman is useful to MODX developers who version their packages with Git (or any other version control software) and who are releasing them to the public (http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repoman makes the development process easier.
+Repoman is useful to MODX developers who version their packages with Git (or any other version control software) and who are releasing them to the public as a [MODX AddOn](http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repoman makes the development process easier.
 
 Repoman should only need to be installed in MODX development environments.  It is not intended to be used on production sites.
 
@@ -20,7 +20,7 @@ If you are not a MODX developer or you are not using versioning software, then y
 
 ## Conventions
 
-Repman works when you (the developer) follow a few simple https://github.com/craftsmancoding/repoman/wiki/Conventions[Conventions] in your code.  Follow along with one of the Tutorials:
+Repman works when you (the developer) follow a few simple [Conventions](https://github.com/craftsmancoding/repoman/wiki/Conventions) in your code.  You can get started with a tutorial:
 
 * [Building a New Project](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Building-a-New-Project)
 * [Converting to Repoman](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Converting-to-Repoman)
