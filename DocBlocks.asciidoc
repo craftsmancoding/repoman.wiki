@@ -10,11 +10,11 @@ Inside Repoman, "DockBlocks" refer to blocks of documentation, the syntax loosel
 
 Although thorough documentation of your files is encouraged, DocBlocks have a special function inside MODX Elements when they are parsed by Repoman: Repoman can read the DocBlock and import the file as a MODX object.  This saves time and it ensures that your Elements have better documentation.  This only applies to MODX Elements: Snippets, Chunks, Templates (and TVs).
 
-== Conventions ==
-
 Only the _first_ comment block is considered when DocBlocks are parsed by Repoman, and certain standard DocBlock parameters are ignored (e.g. @param, @return, @author). 
 
 Other than that, any valid object attribute may be specified as an attribute, e.g. @property_preprocess for a Snippet or @templatename for a Template.  The most common attributes are shown below.
+
+== Examples ==
 
 === Chunks ===
 
@@ -78,3 +78,11 @@ Example
       ...etc...
 
 Remember that templates use the "templatename" attribute, not the "name" attribute!
+
+== Special Attributes ==
+
+Sometimes you don't want an element to be imported as a MODX object, for example if you are using MODX Chunks to format output of a Custom Manager Page.  Saving the Chunk inside of elements/chunks/ might be the most logical location, but you don't want to clutter the MODX manager with Chunks that should not be editable by the user.
+
+* **@no_import** - if set, the element will not be imported.
+
+Also, you can set the **require_docblocks** config setting to true: if true, only elements containing a valid DocBlock will be parsed and imported.
