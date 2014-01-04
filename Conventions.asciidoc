@@ -1,4 +1,4 @@
-Repoman is able to make MODX Revo development easier when certain conventions are followed.  Some conventions may be new to you, but many of them were inspired by development practices already in common use by the MODX community.  Some of the "conventions" are actually configurable, so check out the configuration options available in the [[config.php]] file.
+Repoman is able to make MODX Revo development easier when certain conventions are followed.  Some conventions may be new to you, but many of them were inspired by development practices already in common use by the MODX community.  Some of the "conventions" are actually configurable, so check out the configuration options available in the https://github.com/craftsmancoding/repoman/wiki/config.php[config.php] file.
 
 === Constants: core_path, assets_url, and assets_path ===
 
@@ -18,7 +18,7 @@ Be especially vigilant about this if you are using a lot of HTML templates and c
 
 ===  Package Info ===
 
-Your project's [[config.php]] should contain all your package's info: this is necessary for successful package building using the "build" command.
+Your project's https://github.com/craftsmancoding/repoman/wiki/config.php[config.php] should contain all your package's info: this is necessary for successful package building using the "build" command.
 
 ===  Elements (Templates, Snippets, Chunks, TVs) ===
 
