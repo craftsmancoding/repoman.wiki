@@ -1,0 +1,1 @@
+If you've grown frustrated of maintaining your MODX projects using the conventional labor-intensive methods, then this tutorial is for you.  It demonstrates how to restructure your existing project so it can be managed by Repoman and you can forget about crafting your own custom build scripts.
