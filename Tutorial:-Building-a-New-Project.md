@@ -1,0 +1,1 @@
+Perhaps the easiest way to learn Repoman is to use it to build a new MODX project.
