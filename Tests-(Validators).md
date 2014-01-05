@@ -71,7 +71,7 @@ Here are some practical examples of tests you might want to run before blindly i
                     $LE = $modx->newObject('modLexiconEntry');
                     $LE->fromArray($params);    
                 }
-                $LE->set('value', 'Could not install package with signature: [[+signature]]'. $running_msg);
+                $LE->set('value', 'Could not install package '.$object['package_name']. $running_msg);
                 $LE->save();
                 $modx->cacheManager->clearCache(array('lexicon_topics/'));
             }
