@@ -16,7 +16,7 @@ Any other file in the migrations directory should be named using the package ver
 
 ### Version Numbers
 
-When you name a migration file according to a version number, it is critical that you specify a *fully qualified version number* with 3 numeric regions, e.g. *2.0.0.php* and not "2.php".  This is critical to ensure that the files sort in the correct order. Do not include the release string (e.g. "pl" or "beta") in your migration file names!
+When you name a migration file according to a version number, it is critical that you specify a *fully qualified version number* with 3 numeric regions, e.g. `2.0.0.php` and not `2.php`.  This is critical to ensure that the files sort in the correct order. Do not include the release string (e.g. "pl" or "beta") in your migration file names!
 
 Migrations typically work something like a play list in iTunes: each file represents changes to the database, and it is critical that they be "played back" in order (which is why you need to name them carefully).  However, MODX doesn't really do migrations: it has an ORM, so when you download the PHP code for the latest version of your AddOn, it describes exactly how the database should look -- it has no "memory" of how the ORM PHP classes got to where they are. 
 
@@ -25,12 +25,12 @@ When upgrading a package, PHP's version_compare() function is used to compare th
 
 ## Development Usage
 
-When using the Repoman custom manager page (CMP) or the *repoman.php* command-line utility to install or migrate your package, the following files are executed in order:
+When using the Repoman custom manager page (CMP) or the `repoman.php` command-line utility to install or migrate your package, the following files are executed in order:
 
 * **uninstall.php** (reset the database state: get a clean slate)
 * **install.php** (install any modifications)
 
-This ensures a fresh copy of the database in its most recent state.  If you need to populate the database using sample data, then specify one or more seeds in your config.php (or using the command-line --seeds option).  The version-specific migrations are not evaluated during normal install/migrate operations.
+This ensures a fresh copy of the database in its most recent state.  If you need to populate the database using sample data, then specify one or more seeds in your [config.php](https://github.com/craftsmancoding/repoman/wiki/config.php) (or using the command-line `--seed` option).  The version-specific migrations are not evaluated during development install or migrate operations.
 
 ## Sample install.php
 
