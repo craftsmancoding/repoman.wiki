@@ -2,7 +2,7 @@ Technically, MODX doesn't use [migrations](http://en.wikipedia.org/wiki/Schema_m
 
 ## Special Files
 
-Your migrations should live inside core/components/<namespace>/migrations/
+Your migrations should live inside `core/components/<namespace>/migrations/`
 
 * **install.php** : represents the baseline of your database for a fresh install.  This should include any "seed" data that is necessary for production usage. You should make a copy of this file when you release your AddOn.
 * **uninstall.php** : clear out any custom database tables or modifications.
@@ -27,8 +27,8 @@ When upgrading a package, PHP's version_compare() function is used to compare th
 
 When using the Repoman custom manager page (CMP) or the *repoman.php* command-line utility to install or migrate your package, the following files are executed in order:
 
-* uninstall.php (reset the database state: get a clean slate)
-* install.php (install any modifications)
+* **uninstall.php** (reset the database state: get a clean slate)
+* **install.php** (install any modifications)
 
 This ensures a fresh copy of the database in its most recent state.  If you need to populate the database using sample data, then specify one or more seeds in your config.php (or using the command-line --seeds option).  The version-specific migrations are not evaluated during normal install/migrate operations.
 
@@ -52,7 +52,7 @@ This ensures a fresh copy of the database in its most recent state.  If you need
 
 ## Sample uninstall.php
 
-Your uninstall.php is your chance to be polite: remove any custom database tables and clean up after yourself.
+Your `uninstall.php` file is your chance to be polite: remove any custom database tables and clean up after yourself.
 
     <?php
     if (!defined('MODX_CORE_PATH')) {return;}
@@ -70,8 +70,8 @@ Your uninstall.php is your chance to be polite: remove any custom database table
 
 This can get a bit tricky when you start releasing updates to your AddOn and your database changes over time.
 
-When you release your package publicly for the first time, you need to remember its version number because it will be important when you add more migrations later on.  When you release an update to your package that includes some database changes, you'll need to be more careful.  
+When you release your package publicly for the first time, you need to remember its version number because it will be important when you add more migrations later on.  It can also be useful to notate somewhere (e.g. in your migration's comments) what the state of the database is for that release.
 
-1. Before you modify your install.php file to include any changes in the new version, make a copy of it and name it after the version number that you first released publicly, e.g. 1.0.0.php.  This file acts as a reference: it describes the state of the database during your first release.
+A couple pointers here: your MODX model classes and your `install.php` will _always_ describe the most current state of the database.  When an installed package is updated, the PHP model classes get updated _before_ your migrations are run.  That means that for an instant during installation, the PHP model classes are "ahead" of the database, and it is the job of your migration scripts to update the database from its previous state to the state expected by the current PHP model classes.
 
-2. Make another migration file named after the version you are working on, e.g. 1.1.0.php.  That's where you will place any code that manipulates the database by adding new tables or columns.
+The installer will execute any migration scripts that are named with a version _greater than_ the old version of the installed package, but _less then or equal to_ the version of the package being run.
