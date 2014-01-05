@@ -9,6 +9,7 @@ Here are some practical examples of tests you might want to run before blindly i
 * Test the version of PHP used
 * Test the version of MODX 
 * Test for certain PHP modules
+* Test whether certain MODX elements exist already so you can avoid a conflict
 
 ## Files
 
