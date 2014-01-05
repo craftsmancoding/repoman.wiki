@@ -75,3 +75,5 @@ When you release your package publicly for the first time, you need to remember 
 A couple pointers here: your MODX model classes and your `install.php` will _always_ describe the most current state of the database.  When an installed package is updated, the PHP model classes get updated _before_ your migrations are run.  That means that for an instant during installation, the PHP model classes are "ahead" of the database, and it is the job of your migration scripts to update the database from its previous state to the state expected by the current PHP model classes.
 
 The installer will execute any migration scripts that are named with a version _greater than_ the old version of the installed package, but _less then or equal to_ the version of the package being run.
+
+See the [Tutorial on using Custom Database Tables](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Custom-Database-Tables)
