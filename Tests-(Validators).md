@@ -13,6 +13,19 @@ Here are some practical examples of tests you might want to run before blindly i
 
 ## Sample install.php
 
+This example tests the target MODX environment to ensure that it has an appropriately high MODX and PHP version.  The package `config.php` has the following two custom entries:
+
+    <?php
+    // config.php
+    return array(
+        'package_name' => 'Example Package',
+        // ...etc ... 
+        'min_version_modx' => '2.2.10',
+        'min_version_php' => '5.7.0',
+    );
+
+The install validator can reference these custom configuration settings by referencing the corresponding keys in the `$object` array, e.g. `$object['min_version_modx']`:
+
     <?php
     /**
      * Install Validator
