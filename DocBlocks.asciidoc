@@ -57,9 +57,9 @@ Example
     /**
      * @name Bloodline
      * @description Add ?BLOODLINE=1 to your URLs to trigger verbose info to help debug problems, profile speed   issues, and quickly find page components.
-     * @events OnLoadWebDocument
+     * @PluginEvents OnLoadWebDocument
 
-The @events attribute is special: you can include a comma-separated list of events that the Plugin should be attached to.
+The @PluginEvents attribute is special: you can include a comma-separated list of events that the Plugin should be attached to.
 
 === Templates ===
 
