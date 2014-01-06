@@ -10,7 +10,7 @@ Repoman is a package for [MODX Revolution](http://modx.com/) that makes it easie
 
 3. Although extremely useful and flexible, MODX's transport packages are a pain to create.  Repoman eliminates the need for developers to create customized build scripts: just run Repoman's build utility on your project, and a MODX package will be created for you, including any/all MODX objects and custom database tables.
 
-## Who Should Download this
+## Who Should Download this?
 
 Repoman is useful to MODX developers who version their packages with Git (or any other version control software) and who are releasing them to the public as a [MODX AddOn](http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repoman makes the development process easier.
 
