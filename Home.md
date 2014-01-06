@@ -6,17 +6,17 @@ Repoman is a package for [MODX Revolution](http://modx.com/) that makes it easie
 
 ## Why is it Needed?
 
-1. All MODX code is referenced in the database, so adding and updating templates/chunks/snippets requires much patience and click work in the manager GUI.  Repoman's import or install utilities streamlines development by detecting files in your package's directory and creating the necessary MODX records
+1. All MODX code is referenced in the database, so adding and updating templates, chunks, snippets etc. requires much patience and click-work in the manager GUI.  Repoman's "import" and "install" functionality streamlines development by detecting files in your package's directory and creating the necessary MODX records.
 
-2. Unlike some systems (e.g. Wordpress), MODX installs AddOn files in _two_ locations (primarily for security): inside "assets" for items that must be web-accessible (images, css, js), and inside "core" for PHP files.  This makes it difficult to keep your project files under version control: Git brings _one_ directory under version control.  Repoman codifies the work-arounds into a consistent pattern so you can keep your package's files in _one_ place while developing.
+2. Unlike some systems (e.g. Wordpress), MODX installs AddOn files in _two_ locations (primarily for security): web-accessible files (images, css, js) belong in the "assets" folder, while PHP and any non-public files belong inside the "core" directory.  This makes it difficult to keep your project files under version control: Git brings _one_ directory under version control.  Repoman codifies the work-arounds into a consistent pattern so you can easily keep your package's files in _one_ place while developing.
 
-3. Although extremely useful and flexible, MODX's transport packages are a pain to create.  Repoman eliminates the need for developers to create customized build scripts: just run Repoman's build utility on your project, and a MODX package will be created for you, including any/all MODX objects and custom database tables.
+3. Although extremely useful, MODX's transport packages are a pain to create.  Repoman eliminates the need for developers to create customized build scripts: just run Repoman's "build" utility on your project, and a MODX package will be created from your project's files, including any/all MODX objects and custom database tables.
 
 ## Who Should Download this?
 
 Repoman is useful to MODX developers who version their packages with Git (or any other version control software) and who are releasing them to the public as a [MODX AddOn](http://modx.com/extras/).  It is also useful for developers who want to fork existing MODX repositories and make their own contributions.  Repoman makes the development process easier.
 
-Repoman should only need to be installed in MODX development environments.  It is not intended to be used on production sites.
+Repoman should only be installed in MODX development environments.  It is not intended to be used on production sites.
 
 If you are not a MODX developer or you are not using versioning software, then you have no need of Repoman.
 
