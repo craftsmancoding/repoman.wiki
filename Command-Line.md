@@ -2,11 +2,12 @@ Repoman can be run from the command line by calling the *repoman.php* file with 
 
 Remember: MODX is considered the "center" of the operations here, e.g. "install" means that the installation happens inside MODX.
 
-* <a href="#Install">install</a>
-* <a href="#Uninstall">uninstall</a>
-* <a href="#Import">import</a>
-* <a href="#Migrate">migrate</a>
-* <a href="#Build">look</a>
+* install
+* uninstall
+* import
+* migrate
+* look
+* help
 
 ## Install
 
