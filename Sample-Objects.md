@@ -8,7 +8,7 @@ You can examine the output of the [Export](https://github.com/craftsmancoding/re
    /**
     * The menu 'text' and 'description' fields should be Lexicon keys.
     */
-   return array(
+    return array(
        array(
            'text' => 'moxycart',
            'description' => 'moxycart_desc',
@@ -31,8 +31,8 @@ You can examine the output of the [Export](https://github.com/craftsmancoding/re
                'help_url' =>  '',
            ),
        ),
-   );
-   /*EOF*/
+    );
+    /*EOF*/
 
 
 
