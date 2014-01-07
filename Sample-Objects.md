@@ -4,8 +4,8 @@ You can examine the output of the [Export](https://github.com/craftsmancoding/re
 
 ## modMenu
 
-   <?php
-   /**
+    <?php
+    /**
     * The menu 'text' and 'description' fields should be Lexicon keys.
     */
     return array(
@@ -34,7 +34,7 @@ You can examine the output of the [Export](https://github.com/craftsmancoding/re
     );
     /*EOF*/
 
-
+Why does formatting taunt me?
 
 ## modSystemSetting
 
