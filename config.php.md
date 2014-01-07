@@ -12,21 +12,21 @@ Here is a sample config with the most common attributes:
      * https://github.com/craftsmancoding/repoman
      */
     return array(
-        'package_name' => '',
-        'package_name_lower' => '',
-        'description' => '',
+        'package_name' => 'Survey',
+        'namespace' => 'survey',
+        'description' => 'Create and administer surveys and questionnaires with any number of questions.',
         'version' => '1.0.0',
-        'release' => '',
-        'author_name' => '',
-        'author_email' => '',
+        'release' => 'beta',
+        'author_name' => 'Everett Griffiths',
+        'author_email' => 'everett@craftsmancoding.com',
         'author_site' => 'Craftsman Coding',    
-        'author_url' => '',
+        'author_url' => 'http://craftsmancoding.com/',
         'documentation_url' => 'https://github.com/craftsmancoding/survey/wiki',
-        'repo_url' => '',
-        'copyright' => '2013',
+        'repo_url' => 'https://github.com/craftsmancoding/survey/',
+        'copyright' => '2014',
+        'category' => 'Survey',
     );
     /*EOF*/
-
 ## Attributes
 
 * **package_name** - (string) The name of your package.  Defaults to the package_name_lower
