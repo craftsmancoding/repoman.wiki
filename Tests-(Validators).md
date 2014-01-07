@@ -1,17 +1,13 @@
-Technically, MODX transport packages use [validators](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/package-management/transport-packages#TransportPackages-AValidator) to test the validity of an individual component part before adding it to a package, but that is a degree of fine-grained control that many development scenarios do not require.
-
-To simplify things, Repoman can include a single test file from `core/components/<namespace>/tests/install.php` and if that file returns false, you can halt installation of your package.
-
-## Examples of Tests
-
-Here are some practical examples of tests you might want to run before blindly installing your package on an unsuspecting user:
+Technically, MODX transport packages use [validators](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/package-management/transport-packages#TransportPackages-AValidator) to test the validity of an individual component part before adding it to a package, but that is a degree of fine-grained control that many development-scenarios do not require.  Usually developers need to test things such as:
 
 * Test the version of PHP used
 * Test the version of MODX 
 * Test for certain PHP modules
 * Test whether certain MODX elements exist already so you can avoid a conflict
 
-## Sample install.php
+To simplify things, Repoman can include a single test file from `core/components/<namespace>/tests/install.php` and if that file returns false, you can halt installation of your package.
+
+## Sample install.php File
 
 This example tests the target MODX environment to ensure that it has an appropriately high MODX and PHP version.  The package `config.php` has the following two custom entries:
 
