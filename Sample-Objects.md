@@ -4,6 +4,8 @@ You can examine the output of the [Export](https://github.com/craftsmancoding/re
 
 ## modMenu
 
+This example is attached to an action, so this is how you would build a Custom Manager Page.
+
     <?php
     /**
     * The menu 'text' and 'description' fields should be Lexicon keys.
@@ -34,7 +36,7 @@ You can examine the output of the [Export](https://github.com/craftsmancoding/re
     );
     /*EOF*/
 
-Why does formatting taunt me?
+
 
 ## modSystemSetting
 
