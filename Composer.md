@@ -7,32 +7,32 @@ Before you you breathe a sigh of relief, we have to break it to you: Composer ha
 Repoman reads your composer.json file.
 
 
-`{`
-    `"name": "vendorname/packagename",`
-    `"description": "My Description",`
-    `"type": "library",`
-    `"keywords": ["one","two"],`
-    `"homepage": "github.com/vendorname/packagename",`
-    `"license": "GPL2",`
-    `"authors": [`
-        `{`
-            `"name": "Some Body",`
-            `"email": "somebody@doe.org",`
-            `"homepage": "http://somebody.com"`
-        `}`
-    `],`
-    `"support": {`
-        `"email": "support@example.org",`
-        `"issues": "github.com/vendorname/packagename/issues",`
-        `"forum": "",`
-        `"wiki": "github.com/vendorname/packagename/wiki",`
-        `"source": ""`
-    `},    `
-    `"require": {`
-        `"php": ">=5.3"`
-    `},`
-    `"autoload": {`
-        `"classmap":[`
-            `"src/model/mypkg/"]`
-    `}`
-`}`
+    {
+        "name": "vendorname/packagename",
+        "description": "My Description",
+        "type": "library",
+        "keywords": ["one","two"],
+        "homepage": "github.com/vendorname/packagename",
+        "license": "GPL2",
+        "authors": [
+            {
+                "name": "Some Body",
+                "email": "somebody@doe.org",
+                "homepage": "http://somebody.com"
+            }
+        ],
+        "support": {
+            "email": "support@example.org",
+            "issues": "github.com/vendorname/packagename/issues",
+            "forum": "forums.modx.com/",
+            "wiki": "github.com/vendorname/packagename/wiki",
+            "source": "github.com/vendorname/packagename"
+        },    
+        "require": {
+            "php": ">=5.3"
+        },
+        "autoload": {
+            "classmap":[
+                "src/","src/model/mypkg/"]
+        }
+    }
