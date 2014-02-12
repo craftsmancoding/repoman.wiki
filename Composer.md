@@ -4,7 +4,7 @@ Before you you breathe a sigh of relief, we have to break it to you: Composer ha
 
 ## composer.json
 
-Repoman reads your composer.json file.
+Repoman reads your composer.json file.  You can read up about the supported [composer.json schema](https://getcomposer.org/doc/04-schema.md), or take a look at the sample **composer.json** below:
 
 
     {
@@ -36,3 +36,7 @@ Repoman reads your composer.json file.
                 "src/","src/model/mypkg/"]
         }
     }
+
+## Problems with Composer Autoloading and MODX
+
+The biggest problem with using composer to do your autoloading is that MODx's file naming convention is not compatible with what composer expects.  Composer expects your classname (plus a ".php" suffix) to match your filename exactly, and this is case-sensitive.  So "MyClass.php" should house a class named "MyClass".  
