@@ -71,6 +71,7 @@ Example
     <!--
     @templatename One-Column
     @description My sample template using Bootstrap
+    @TVs CustomFooter
     -->
     <html>
     <head>
@@ -79,6 +80,27 @@ Example
 
 Remember that templates use the "templatename" attribute, not the "name" attribute!
 
+=== Template Variables ===
+
+Template Variables do not use the DocBlock syntax: it simply isn't a good fit for the complex data that a TV definition represents.  A TV definition more closely resembles seed data in that it exists as a PHP array.
+
+WARNING: The file name is important. It must match the TV name _exactly_ (it is case sensitive).
+
+    <?php
+    return array(
+        'type' => 'text', // hidden|text|file
+        'name' => 'Test',
+        'caption' => 'This is my caption',
+        'description' => 'My description',
+        'editor_type' => 0,
+    //    'category' => '', // integer
+        'display' => '', // default
+        'default_text' => '',
+        'properties' => '',
+        'input_properties' => '', // serialized
+        'output_properties' => '', // serialized
+    );
+    ?>
 == Special Attributes ==
 
 Sometimes you don't want an element to be imported as a MODX object, for example if you are using MODX Chunks to format output of a Custom Manager Page.  Saving the Chunk inside of elements/chunks/ might be the most logical location, but you don't want to clutter the MODX manager with Chunks that should not be editable by the user.
