@@ -40,3 +40,5 @@ Repoman reads your composer.json file.  You can read up about the supported [com
 ## Problems with Composer Autoloading and MODX
 
 The biggest problem with using composer to do your autoloading is that MODx's file naming convention is not compatible with what composer expects.  Composer expects your classname (plus a ".php" suffix) to match your filename exactly, and this is case-sensitive.  So "MyClass.php" should house a class named "MyClass".  
+
+Unfortunately, the easiest "solution" here is to handle your own loading and leave the autoloading to the third-party vendor directory.
