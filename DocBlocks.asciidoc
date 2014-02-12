@@ -80,6 +80,8 @@ Example
 
 Remember that templates use the "templatename" attribute, not the "name" attribute!
 
+When Referencing TVs, you can use the @TVs attribute and comma-separate the names of the TVs.  The name must match the filename _exactly_ (minus the ".php" extension).  For example, if you want to associate your template with a TV named "youTube", Repoman will look for a file named "youTube.php" in your repo's elements/tvs/ directory.  See below for the TV syntax.
+
 === Template Variables ===
 
 Template Variables do not use the DocBlock syntax: it simply isn't a good fit for the complex data that a TV definition represents.  A TV definition more closely resembles seed data in that it exists as a PHP array.
@@ -88,12 +90,11 @@ WARNING: The file name is important. It must match the TV name _exactly_ (it is 
 
     <?php
     return array(
-        'type' => 'text', // hidden|text|file
+        'type' => 'text', // hidden|text|file|etc...
         'name' => 'Test',
         'caption' => 'This is my caption',
         'description' => 'My description',
         'editor_type' => 0,
-    //    'category' => '', // integer
         'display' => '', // default
         'default_text' => '',
         'properties' => '',
