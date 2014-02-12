@@ -14,6 +14,8 @@ Or
     // or in a Chunk:
     <link rel="stylesheet" href="[[++mypkg.assets_url]]components/mypkg/stylesheet.css">
 
+The placeholders will be stripped and replaced with `[[++assets_url]]` when the package is built to ensure proper functionality when the package is deployed.
+
 Be especially vigilant about this if you are using a lot of HTML templates and chunks that reference asset URLs.  You may need to pass this value as a placeholder via http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.getchunk[getChunk()] or http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.parsechunk[parseChunk()]
 
 ===  Package Info ===
