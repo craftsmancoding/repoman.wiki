@@ -50,7 +50,7 @@ Example
 === Plugins ===
 
 * **Directory** : core/components/<namespace>/elements/plugins/
-* **Filename** : anything, e.g. x.tpl, mychunk.template.html, zzz.php
+* **Filename** : any PHP file
 
 Example 
 
