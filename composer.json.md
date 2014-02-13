@@ -31,6 +31,7 @@ Rather than relying on its own config file, Repoman uses composer's config file:
 
     {
         "name": "vendorname/packagename",
+        "package_name": "My Package",
         "description": "My Description",
         "type": "library",
         "keywords": ["one","two"],
@@ -67,5 +68,14 @@ Rather than relying on its own config file, Repoman uses composer's config file:
 
 ## Attributes
 
-**name** : the namespace for the package.  Traditional MODx code will use a single lowercase word for the ([MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces), but the Composer standard is the `vendorname/packagename` syntax.  This should be lowercase.
+**name** : the namespace for the package.  Traditional MODx code will use a single lowercase word for the [MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces), but the Composer standard is the `vendorname/packagename` syntax.  This should be lowercase.
 
+**package_name**:
+
+**src_dir**:
+
+**assets_dir**:
+
+**docs_dir**:
+
+**seed**:
