@@ -1,10 +1,10 @@
 Autoloading is an integral part of [Composer](https://github.com/craftsmancoding/repoman/wiki/Composer) and it can solve some of the problems that exist when trying to execute a package's code in both production and development environments when the directory names and structure may be different.   
 
-For autoloading to work, you normally just need to include your project's `/vendor/autoload.php` file.  The trick comes when you have to juggle paths specific to your dev environment and different paths for any production environment where your MODx package might get deployed.  
+For autoloading to work, you just need to include your project's `/vendor/autoload.php` file.  When developing in MODX (and using Repoman), the trick is juggling the fact that your paths will be different while developing than they will in any production environment where your MODx package might get deployed.  
 
 ## Repoman Conventions
 
-The simplest way to locate your autoload file is to use code like the following:
+The simplest way to locate your autoload file while developing a MODX package using Repoman is to use code like the following:
 
     $src_dir = $modx->getOption('myvendor/mypackage.src_dir','', MODX_CORE_PATH.'components/myvendor/mypackage/');
     require_once $src_dir.'vendor/autoload.php';
