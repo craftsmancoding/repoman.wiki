@@ -64,12 +64,12 @@ After composer has run, it should create a "vendor" directory.  You should never
 
 6. Inside your src/ directory, create a file named "index.php":
 
-    <?php
+    `<?php
     // Adjust the path to your vendor/autoload.php as needed
     require_once dirname(dirname(__FILE__)).'/vendor/autoload.php';
     $MyModel = new MyModel();
     print $MyModel->test();
-    ?>
+    ?>`
 
 7. Execute your index.php file via the command line (e.g. `php src/index.php`) or hit in in a browser (presuming your package directory is inside a web root).  
 
