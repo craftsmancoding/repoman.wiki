@@ -54,13 +54,12 @@ After composer has run, it should create a "vendor" directory.  You should never
 
 5. Inside your src/ directory, create a file named "MyModel.php":
 
-    <?php
+
     class MyModel {
         public function test() {
             return 'Hello?';
         }
     }
-    ?>
 
 6. Inside your src/ directory, create a file named "index.php":
 
