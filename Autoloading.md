@@ -23,17 +23,73 @@ You can edit your composer.json file to map to your own model classes.  Here's t
 
 A more "modern" directory structure avoids the "Department of Redundancy Department" folder names and simply puts your component files into a named directory such as "src/", all you need to do is tell Repoman where this directory is located by setting the *src_dir* attribute:
 
-{
-    "autoload": {
-        "classmap":["src/model/mypkg/"]
-    },
-    "src_dir": "src/",
-}
+    {
+        "autoload": {
+            "classmap":["src/model/mypkg/"]
+        },
+        "src_dir": "src/",
+    }
 
 WARNING: Remember to run `composer dump-autoload` after editing your composer.json's autoload configuration.
 
-## Namespaces
+## Namespaces and the "use" Keyword
 
+You need to keep a couple caveats in mind regarding the "use" keyword and MODx, particularly when it comes to Plugins and Snippets.  The thing to remember is that all of your Plugin and Snippet code is cached before it is executed, even if you are using a static element.  
+
+That means that a Snippet that tries to use the "use" keyword:
+
+    <?php
+    /**
+     * @name MySnippet
+     */
+    use \Michelf\Markdown; // <-- Illegal!
+    return Markdown::defaultTransform($content);
+
+Actually is run from a cached file like this from inside `core/cache/includes/elements/modsnippet`:
+
+<?php
+    function elements_modsnippet_5($scriptProperties= array()) {
+    global $modx;
+    if (is_array($scriptProperties)) {
+    extract($scriptProperties, EXTR_SKIP);
+    }
+    /**
+     * @name MySnippet
+     */
+    use \Michelf\Markdown; // <-- Illegal!
+    return Markdown::defaultTransform($content);
+
+And that generates an error because:
+
+> The use keyword must be declared in the outermost scope of a file (the global scope) or inside namespace declarations. 
+
+(From the [PHP Manual](http://www.php.net/manual/en/language.namespaces.importing.php))
+
+That means you cannot use the "use" keyword directly inside your Plugins or Snippets.  You must either include another file that makes use of this keyword, or you must provide the fully qualified classname.
+
+So instead you can use the fully qualified classname, e.g.
+
+    <?php
+    /**
+     * @name MySnippet
+     */
+    // Instead, use the fully qualified classname
+    return \Michelf\Markdown::defaultTransform($content);
+
+Or, you would need to include a separate file from your Snippet, e.g. 
+
+    <?php
+    /**
+     * @name MySnippet
+     */
+    $src_dir = $modx->getOption('myvendor/mypackage.src_dir','', MODX_CORE_PATH.'components/myvendor/mypackage/');
+    require_once $src_dir.'vendor/autoload.php';
+
+    // loaded by the autoloader if you have specified the proper autoloader classmap in your composer.json
+    $MyModel = new MyModel(); 
+    return $MyModel->do_something(); 
+
+Once you are calling a separate file, 
 
 
 ## Plugins
@@ -50,4 +106,3 @@ Autoloading in plugins
 See [Issue 11129](https://github.com/modxcms/revolution/issues/11129)
 
 ## Snippets
-
