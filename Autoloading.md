@@ -30,6 +30,7 @@ A more "modern" directory structure avoids the "Department of Redundancy Departm
         "src_dir": "src/",
     }
 
+
 WARNING: Remember to run `composer dump-autoload` after editing your composer.json's autoload configuration.
 
 ## Gotchas with the "use" Keyword
