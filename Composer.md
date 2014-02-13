@@ -105,3 +105,7 @@ However, a simplified directory structure would put our core classes inside a "s
         "assets_dir" : "assets/",
         "docs_dir" : "docs/"
     }
+
+WARNING: Remember to run `composer dump-autoload` after editing your composer.json's autoload configuration.
+
+See the dedicated page on [Autoloading].
