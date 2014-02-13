@@ -32,9 +32,9 @@ A more "modern" directory structure avoids the "Department of Redundancy Departm
 
 WARNING: Remember to run `composer dump-autoload` after editing your composer.json's autoload configuration.
 
-## Namespaces and the "use" Keyword
+## Gotchas with the "use" Keyword
 
-You need to keep a couple caveats in mind regarding the "use" keyword and MODx, particularly when it comes to Plugins and Snippets.  The thing to remember is that all of your Plugin and Snippet code is cached before it is executed, even if you are using a static element.  
+You need to keep a couple caveats in mind regarding the "use" keyword and MODx, particularly when it comes to Plugins and Snippets.  The thing to remember is that _all of your Plugin and Snippet code is cached before it is executed, even if you are using a static element._  
 
 That means that a Snippet that tries to use the "use" keyword:
 
@@ -65,7 +65,7 @@ And that generates an error because:
 
 (From the [PHP Manual](http://www.php.net/manual/en/language.namespaces.importing.php))
 
-That means you cannot use the "use" keyword directly inside your Plugins or Snippets.  You must either include another file that makes use of this keyword, or you must provide the fully qualified classname.
+**You cannot use the "use" keyword directly inside your Plugins or Snippets.**  You must either include another file that makes use of this keyword, or you must provide the fully qualified classname.
 
 So instead you can use the fully qualified classname, e.g.
 
