@@ -48,7 +48,7 @@ That means that a Snippet that tries to use the "use" keyword:
 
 Actually is run from a cached file like this from inside `core/cache/includes/elements/modsnippet`:
 
-<?php
+    <?php
     function elements_modsnippet_5($scriptProperties= array()) {
     global $modx;
     if (is_array($scriptProperties)) {
