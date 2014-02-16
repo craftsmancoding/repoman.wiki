@@ -88,7 +88,7 @@ Repoman relies on its own node within the composer.json array structure.  Here a
 
 **snippets_path**: _(string)_ directory relative to **core_path** containing Snippets.  Default "elements/snippets".
 
-**templates_dir**: _(string)_ directory relative to **core_path** containing Templates.  Default "elements/templates".
+**templates_path**: _(string)_ directory relative to **core_path** containing Templates.  Default "elements/templates".
 
 **tvs_path**: _(string)_ directory relative to **core_path** containing Template Variables (TVs).  Default "elements/tvs".
 
