@@ -72,7 +72,9 @@ Repoman relies on its own node within the composer.json array structure.  Here a
 
 **namespace** : _(string, required)_ the MODx namespace for the package.  Traditional MODx code will use a single lowercase word without slashes for the [MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces). If omitted, Repoman will take the package name from Composer's package name, e.g. Repoman would use `packagename` if your Composer package was defined as `vendorname/packagename`.
 
-**version**: _(string)_ MODx packages require a version number to help identify when upgrades are required. Composer recommends that you do _not_ use a "version" attribute and instead use tags in your Git repo.  The MODx version should be 3 digits with a release suffix, e.g. "1.0.2-pl".  This is important so MODx when update scripts should be run.
+**version**: _(string)_ MODx packages require a version number to help identify when upgrades are required. Composer recommends that you do _not_ use a "version" attribute and instead use tags in your Git repo.  The MODx version should be 3 digits, e.g. "1.0.2l".  This is important so MODx when update scripts should be run.
+
+**release**: _(string)_ indicates the type of version, e.g. "pl", "rc", "dev", or "beta".
 
 **src_dir**: _(string)_ For oldschool MODx development paths use "core/components/{namespace}/" (the default).  For new development with simplified folder structure is to set this value to blank ("").  The contents of the src dir are what get installed to "core/components/{namespace}/" when the package is installed.
 
@@ -99,3 +101,5 @@ Repoman relies on its own node within the composer.json array structure.  Here a
 **target**: _(string)_ seed directory where export operations should save data.
 
 **build_attributes**: _(hash)_ a data structure defining how the various custom objects are to be installed.
+
+**abort_install_on_fail**: _(boolean)_ should package installation halt if vehicles fail? Default: true.
