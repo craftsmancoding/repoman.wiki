@@ -1,4 +1,4 @@
-Rather than relying on its own config file, Repoman uses composer's config file: there is a lot of overlap, and composer doesn't care if Repoman looks for data in a few custom spots.
+Rather than relying on its own config file, Repoman uses composer's config file: there is some overlap.
 
 ## Basic composer.json File
 
