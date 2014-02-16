@@ -76,27 +76,27 @@ Repoman relies on its own node within the composer.json array structure.  Here a
 
 **release**: _(string)_ indicates the type of version, e.g. "pl", "rc", "dev", or "beta".
 
-**src_dir**: _(string)_ For oldschool MODx development paths use "core/components/{namespace}/" (the default).  For new development with simplified folder structure is to set this value to blank ("").  The contents of the src dir are what get installed to "core/components/{namespace}/" when the package is installed.
+**core_path**: _(string)_ For oldschool MODx development paths use "core/components/{namespace}/" (the default).  For new development with simplified folder structure is to set this value to blank ("").  The contents of the dir are what get installed to "core/components/{namespace}/" when the package is installed.
 
-**assets_dir**: _(string)_ This directory containing assets that will be installed to "assets/components/{namespace}/". For oldschool MODx development paths use "core/components/{namespace}/" (the default). Recommended value for new 
+**assets_path**: _(string)_ This directory containing assets that will be installed to "assets/components/{namespace}/". For oldschool MODx development paths use "core/components/{namespace}/" (the default). Recommended value for new 
 
-**docs_dir**: _(string)_ This directory contains your package documentation, e.g. your license.txt, changelog.txt, and readme.txt.  Default: "docs/"
+**docs_path**: _(string)_ This directory contains your package documentation, e.g. your license.txt, changelog.txt, and readme.txt.  Default: "docs/"
 
-**chunks_dir**: _(string)_ directory relative to **src_dir** containing Chunks.  Default "elements/chunks".
+**chunks_path**: _(string)_ directory relative to **core_path** containing Chunks.  Default "elements/chunks".
 
-**plugins_dir**: _(string)_ directory relative to **src_dir** containing Plugins.  Default "elements/plugins".
+**plugins_path**: _(string)_ directory relative to **core_path** containing Plugins.  Default "elements/plugins".
 
-**snippets_dir**: _(string)_ directory relative to **src_dir** containing Snippets.  Default "elements/snippets".
+**snippets_path**: _(string)_ directory relative to **core_path** containing Snippets.  Default "elements/snippets".
 
-**templates_dir**: _(string)_ directory relative to **src_dir** containing Templates.  Default "elements/templates".
+**templates_dir**: _(string)_ directory relative to **core_path** containing Templates.  Default "elements/templates".
 
-**tvs_dir**: _(string)_ directory relative to **src_dir** containing Template Variables (TVs).  Default "elements/tvs".
+**tvs_path**: _(string)_ directory relative to **core_path** containing Template Variables (TVs).  Default "elements/tvs".
 
 **require_docblocks**: _(boolean)_ if true, elements must define docblocks in order to be imported.
 
-**seeds_dir**: _(string)_ Directory relative to **src_path** containing. Default: "model/seeds"
+**seeds_path**: _(string)_ Directory relative to **core_path** containing. Default: "model/seeds"
 
-**seed**: _(array)_ sub-dir(s) inside **seeds_dir** to crawl during migrate|build ops. 
+**seed**: _(array)_ sub-dir(s) inside **seeds_path** to crawl during migrate|build ops. 
 
 **target**: _(string)_ seed directory where export operations should save data.
 
