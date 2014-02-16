@@ -70,16 +70,32 @@ Repoman relies on its own node within the composer.json array structure.  Here a
 
 **name** : _(string)_ Human readable name of the package.
 
-**namespace** : _(string)_ the MODx namespace for the package.  Traditional MODx code will use a single lowercase word without slashes for the [MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces). If omitted, Repoman will take the package name from Composer's package name, e.g. Repoman would use `packagename` if your Composer package was defined as `vendorname/packagename`.
+**namespace** : _(string, required)_ the MODx namespace for the package.  Traditional MODx code will use a single lowercase word without slashes for the [MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces). If omitted, Repoman will take the package name from Composer's package name, e.g. Repoman would use `packagename` if your Composer package was defined as `vendorname/packagename`.
 
 **version**: _(string)_ MODx packages require a version number to help identify when upgrades are required. Composer recommends that you do _not_ use a "version" attribute and instead use tags in your Git repo.  The MODx version should be 3 digits with a release suffix, e.g. "1.0.2-pl".  This is important so MODx when update scripts should be run.
 
-**src_dir**: _(string)_ Normally your package's root directory is what get installed to "core/components/{namespace}/".  Think of this like you're putting the "core/components/{namespace}/" under  version control.  Set the **src_dir** only if you wish to install your components inside a sub-directory of "core/components/{namespace}/".  The recommended setting here is leave this blank.
+**src_dir**: _(string)_ For oldschool MODx development paths use "core/components/{namespace}/" (the default).  For new development with simplified folder structure is to set this value to blank ("").  The contents of the src dir are what get installed to "core/components/{namespace}/" when the package is installed.
 
-**assets_dir**: _(string)_ This directory containing assets that will be installed to "assets/components/{namespace}/". Default: "assets/"
+**assets_dir**: _(string)_ This directory containing assets that will be installed to "assets/components/{namespace}/". For oldschool MODx development paths use "core/components/{namespace}/" (the default). Recommended value for new 
 
 **docs_dir**: _(string)_ This directory contains your package documentation, e.g. your license.txt, changelog.txt, and readme.txt.  Default: "docs/"
 
-**seed**: _(array)_ Any subdirectories 
+**chunks_dir**: _(string)_ directory relative to **src_dir** containing Chunks.  Default "elements/chunks".
+
+**plugins_dir**: _(string)_ directory relative to **src_dir** containing Plugins.  Default "elements/plugins".
+
+**snippets_dir**: _(string)_ directory relative to **src_dir** containing Snippets.  Default "elements/snippets".
+
+**templates_dir**: _(string)_ directory relative to **src_dir** containing Templates.  Default "elements/templates".
+
+**tvs_dir**: _(string)_ directory relative to **src_dir** containing Template Variables (TVs).  Default "elements/tvs".
+
+**require_docblocks**: _(boolean)_ if true, elements must define docblocks in order to be imported.
+
+**seeds_dir**: _(string)_ Directory relative to **src_path** containing. Default: "model/seeds"
+
+**seed**: _(array)_ sub-dir(s) inside **seeds_dir** to crawl during migrate|build ops. 
+
+**target**: _(string)_ seed directory where export operations should save data.
 
 **build_attributes**: _(hash)_ a data structure defining how the various custom objects are to be installed.
