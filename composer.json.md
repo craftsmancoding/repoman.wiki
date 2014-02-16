@@ -68,16 +68,18 @@ Rather than relying on its own config file, Repoman uses composer's config file:
 
 Repoman relies on its own node within the composer.json array structure.  Here are the keys to success:
 
-**namespace** : the MODx namespace for the package.  Traditional MODx code will use a single lowercase word without slashes for the [MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces). If omitted, Repoman will take the package name from Composer's package name, e.g. Repoman would use `packagename` if your Composer package was defined as `vendorname/packagename`.
+**name** : _(string)_ Human readable name of the package.
 
-**version**: MODx packages require a version number to help identify when upgrades are required. Composer recommends that you do _not_ use a "version" attribute and instead use tags in your Git repo.  The MODx version should be 3 digits with a release suffix, e.g. "1.0.2-pl".  This is important so MODx when update scripts should be run.
+**namespace** : _(string)_ the MODx namespace for the package.  Traditional MODx code will use a single lowercase word without slashes for the [MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces). If omitted, Repoman will take the package name from Composer's package name, e.g. Repoman would use `packagename` if your Composer package was defined as `vendorname/packagename`.
 
-**src_dir**: _string_  Normally your package's root directory is what get installed to "core/components/{namespace}/".  Think of this like you're putting the "core/components/{namespace}/" under  version control.  Set the **src_dir** only if you wish to install your components inside a sub-directory of "core/components/{namespace}/".  The recommended setting here is leave this blank.
+**version**: _(string)_ MODx packages require a version number to help identify when upgrades are required. Composer recommends that you do _not_ use a "version" attribute and instead use tags in your Git repo.  The MODx version should be 3 digits with a release suffix, e.g. "1.0.2-pl".  This is important so MODx when update scripts should be run.
 
-**assets_dir**: _string_ This directory containing assets that will be installed to "assets/components/{namespace}/". Default: "assets/"
+**src_dir**: _(string)_ Normally your package's root directory is what get installed to "core/components/{namespace}/".  Think of this like you're putting the "core/components/{namespace}/" under  version control.  Set the **src_dir** only if you wish to install your components inside a sub-directory of "core/components/{namespace}/".  The recommended setting here is leave this blank.
 
-**docs_dir**: _string_ This directory contains your package documentation, e.g. your license.txt, changelog.txt, and readme.txt.  Default: "docs/"
+**assets_dir**: _(string)_ This directory containing assets that will be installed to "assets/components/{namespace}/". Default: "assets/"
 
-**seed**: _array_ Any subdirectories 
+**docs_dir**: _(string)_ This directory contains your package documentation, e.g. your license.txt, changelog.txt, and readme.txt.  Default: "docs/"
 
-**build_attributes**: _hash_ a data structure defining how the various custom objects are to be installed.
+**seed**: _(array)_ Any subdirectories 
+
+**build_attributes**: _(hash)_ a data structure defining how the various custom objects are to be installed.
