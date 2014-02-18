@@ -119,6 +119,8 @@ Here are the keys to success:
         }
     }
 
+Each node inside of "build_attributes" defines a key for the classname and a value which is a hash with the following values:
+
 * preserve_keys : boolean
 * update_object : boolean
 * unique_key : mixed - string for single column, array for compound keys
