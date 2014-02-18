@@ -67,7 +67,7 @@ Rather than relying on its own config file, Repoman ties into composer's config 
 
 Repoman relies on its own node within the composer.json array structure.  Here are the keys to success:
 
-**name** : _(string)_ Human readable name of the package.
+**package_name** : _(string)_ Human readable name of the package.
 
 **namespace** : _(string, required)_ the MODx namespace for the package.  Traditional MODx code will use a single lowercase word without slashes for the [MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces). If omitted, Repoman will take the package name from Composer's package name, e.g. Repoman would use `packagename` if your Composer package was defined as `vendorname/packagename`.
 
