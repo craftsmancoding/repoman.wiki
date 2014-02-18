@@ -108,4 +108,21 @@ Here are the keys to success:
 
 **build_attributes**: _(hash)_ a data structure defining how the various custom objects are to be installed.
 
+    {
+        "repoman": {
+            "build_attributes":{
+                "Currency": {
+                    "preserve_keys":true,
+                    "update_object":true,
+                    "unique_key":true
+                }
+        }
+    }
+
+* preserve_keys : boolean
+* update_object : boolean
+* unique_key : mixed - string for single column, array for compound keys
+* related_object : boolean
+* related_object_attributes : array
+
 **abort_install_on_fail**: _(boolean)_ should package installation halt if vehicles fail? Default: true.
