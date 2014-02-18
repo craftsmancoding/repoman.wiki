@@ -1,4 +1,4 @@
-Rather than relying on its own config file, Repoman uses composer's config file: there is some overlap.
+Rather than relying on its own config file, Repoman ties into composer's config file.
 
 ## Basic composer.json File
 
@@ -31,7 +31,6 @@ Rather than relying on its own config file, Repoman uses composer's config file:
 
     {
         "name": "vendorname/packagename",
-        "package_name": "My Package",
         "description": "My Description",
         "type": "library",
         "keywords": ["one","two"],
