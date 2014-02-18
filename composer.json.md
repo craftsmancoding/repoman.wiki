@@ -65,7 +65,16 @@ Rather than relying on its own config file, Repoman ties into composer's config 
 
 ## Attributes
 
-Repoman relies on its own node within the composer.json array structure.  Here are the keys to success:
+Repoman relies on its own node within the composer.json array structure.  All of the keys below can be added within a node named "repoman":
+
+    {
+        "repoman": {
+            "package_name":"MyPackage",
+            "namespace":"mynamespace"
+        }
+    }
+
+Here are the keys to success:
 
 **package_name** : _(string)_ Human readable name of the package.
 
