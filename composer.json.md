@@ -8,7 +8,7 @@ Rather than relying on its own config file, Repoman ties into composer's config 
         "type": "library",
         "keywords": ["modx","extra","debug"],
         "homepage": "github.com/vendorname/packagename",
-        "license": "GPL2",
+        "license": "GPL-2.0+",
         "authors": [
             {
                 "name": "Some Body",
