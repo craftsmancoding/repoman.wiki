@@ -93,9 +93,9 @@ Repoman relies on its own node within the composer.json array structure.  Here a
 
 **require_docblocks**: _(boolean)_ if true, elements must define docblocks in order to be imported.
 
-**seed_dirs**: _(array)_ sub-dir(s) relative to **core_path** containing seed data to be imported during build or install operations.  Default: "model/seeds/"
+**seeds_path**: _(array)_ sub-dir(s) relative to **core_path** containing seed data to be imported during build or install operations.  Default: "model/seeds/"
 
-**target**: _(string)_ seed directory where export operations should save data.
+**target**: _(string)_ specific path directory where export operations should save data. Default "model/seeds/"
 
 **build_attributes**: _(hash)_ a data structure defining how the various custom objects are to be installed.
 
