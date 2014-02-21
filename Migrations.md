@@ -30,7 +30,7 @@ When using the Repoman custom manager page (CMP) or the `repoman` command-line u
 * **uninstall.php** (reset the database state: get a clean slate)
 * **install.php** (install any modifications)
 
-This ensures a fresh copy of the database in its most recent state.  If you need to populate the database using sample data, then specify one or more seeds in your [config.php](https://github.com/craftsmancoding/repoman/wiki/config.php) (or using the command-line `--seed` option).  The version-specific migrations are not evaluated during development install or migrate operations.
+This ensures a fresh copy of the database in its most recent state.  If you need to populate the database using sample data, then specify one or more seed directories in your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) in the "seeds_path" attribute. The version-specific migrations are not evaluated during install or uninstall operations.
 
 ## Sample install.php
 
