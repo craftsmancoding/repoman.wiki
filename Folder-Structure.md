@@ -1,0 +1,16 @@
+One of Repoman's primary goals was a simplified folder structure to save time during development.  Below is an outline of the recommended folder structure that should suit most projects.
+
+* `.gitignore` : if you are versioning your work with Git, be sure to ignore `vendor/`!
+* `assets/` : stores any web-accessible assets such as CSS, Javascript, and images. Configurable via the "assets_path" in https://github.com/craftsmancoding/repoman/wiki/composer.json[composer.json]
+* `composer.json` : this is your primary configuration file.  Every Repoman project will need this.
+* `composer.lock` : this file works in tandem with https://github.com/craftsmancoding/repoman/wiki/composer.json[composer.json]. 
+* `controllers/` : this directory is often used by custom MODx manager pages (CMPs).
+* `docs/` : here's where you should put your `changelog.txt`, `license.txt`, and a `readme.txt`. Unlike the `readme.md` file used by Github (see below), this file is plain text and it is displayed to a user prior to installing your package.
+* `elements/` : this directory contains folders for your `chunks/`, `plugins/`, `snippets/`, `templates/`, and `tvs/`. 
+* `index.class.php` : This kicks off requests to a CMP and funnels manager requests to the `connectors/` directory (only use this if your package supports a CMP).
+* `lexicon/` : Contains translation strings. MODx does not allow configuration here: the name and location are fixed.
+* `model/` : this directory is the de-facto MODX standard for class files describing your data model.
+* `readme.md` : this file is used by Github et al to describe your package.  Do not neglect this important piece of documentation!
+* `tests/` : this directory contains unit tests, e.g. used by [phpunit](http://phpunit.de/)
+* `vendor/` : this directory is where [Composer](https://getcomposer.org/) installs package dependencies.  You should reference this folder in your `.gitignore`.
+
