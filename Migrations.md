@@ -2,10 +2,10 @@ Technically, MODX doesn't use [migrations](http://en.wikipedia.org/wiki/Schema_m
 
 ## Special Files
 
-Your migrations should live inside `core/components/<namespace>/migrations/`
+By default, your migrations live inside `model/migrations/` (you can configure your "model_path" attribute inside your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json))
 
-* **install.php** : represents the baseline of your database for a fresh install.  This should include any "seed" data that is necessary for production usage. You should make a copy of this file when you release your AddOn.
-* **uninstall.php** : clear out any custom database tables or modifications.
+* **install.php** : represents the baseline of your database for a fresh install.  This file typically contains calls to MODx's [createObjectContainer()](http://rtfm.modx.com/xpdo/2.x/class-reference/xpdomanager/xpdomanager.createobjectcontainer) 
+* **uninstall.php** : clear out any custom database tables or modifications. This file typically contains calls to [removeObjectContainer()](http://rtfm.modx.com/xpdo/2.x/class-reference/xpdomanager/xpdomanager.removeobjectcontainer)
 
 Any other file in the migrations directory should be named using the package version number so that the files may be sorted and executed in a given order, e.g.
 
@@ -20,12 +20,12 @@ When you name a migration file according to a version number, it is critical tha
 
 Migrations typically work something like a play list in iTunes: each file represents changes to the database, and it is critical that they be "played back" in order (which is why you need to name them carefully).  However, MODX doesn't really do migrations: it has an ORM, so when you download the PHP code for the latest version of your AddOn, it describes exactly how the database should look -- it has no "memory" of how the ORM PHP classes got to where they are. 
 
-When upgrading a package, PHP's version_compare() function is used to compare the version of the previously installed files to the version of the incoming update.  Any migration files that have a version older than incoming version will be ignored.
+When updating a package, PHP's version_compare() function is used to compare the version of the previously installed files to the version of the incoming update.  Any migration files that have a version older than incoming version will be ignored.
 
 
 ## Development Usage
 
-When using the Repoman custom manager page (CMP) or the `repoman.php` command-line utility to install or migrate your package, the following files are executed in order:
+When using the Repoman custom manager page (CMP) or the `repoman` command-line utility to install or migrate your package, the following files are executed in order:
 
 * **uninstall.php** (reset the database state: get a clean slate)
 * **install.php** (install any modifications)
@@ -42,10 +42,10 @@ This ensures a fresh copy of the database in its most recent state.  If you need
     if (!defined('MODX_CORE_PATH')) {return;}
     
     // Follow repoman's conventions here: this code can run in dev mode or in prod mode!
-    $core_path = $modx->getOption('db_bliss.core_path','',MODX_CORE_PATH);
+    $core_path = $modx->getOption('db_bliss.core_path','',MODX_CORE_PATH.'components/db_bliss/');
     
     $manager = $modx->getManager();
-    $modx->addPackage('bliss',$core_path.'components/db_bliss/model/','myprefix_');
+    $modx->addPackage('bliss',$core_path.'model/','myprefix_');
     $manager->createObjectContainer('Bliss');
     
     /*EOF*/
@@ -58,8 +58,8 @@ Your `uninstall.php` file is your chance to be polite: remove any custom databas
     if (!defined('MODX_CORE_PATH')) {return;}
     
     // Follow repoman's conventions here: this code can run in dev mode or in prod mode!
-    $core_path = $modx->getOption('db_bliss.core_path','',MODX_CORE_PATH);
-    $modx->addPackage('bliss',$core_path.'components/db_bliss/model/','myprefix_');
+    $core_path = $modx->getOption('db_bliss.core_path','',MODX_CORE_PATH.'components/db_bliss/');
+    $modx->addPackage('bliss',$core_path.'model/','myprefix_');
     
     $manager = $modx->getManager();
     $manager->removeObjectContainer('Bliss');
@@ -68,12 +68,12 @@ Your `uninstall.php` file is your chance to be polite: remove any custom databas
 
 ## Releasing New Versions
 
-This can get a bit tricky when you start releasing updates to your AddOn and your database changes over time.
+WARNING: This can get a bit tricky when you start releasing updates to your package and your database changes over time.
 
-When you release your package publicly for the first time, you need to remember its version number because it will be important when you add more migrations later on.  It can also be useful to notate somewhere (e.g. in your migration's comments) what the state of the database is for that release.
+Any time you alter your database schema after you've released your package, you need to increment your package version and create a new migrations file.  The file must migrate the state of the database from the old version to the new version, doing things like adding columns or changing table names.
 
 A couple pointers here: your MODX model classes and your `install.php` will _always_ describe the most current state of the database.  When an installed package is updated, the PHP model classes get updated _before_ your migrations are run.  That means that for an instant during installation, the PHP model classes are "ahead" of the database, and it is the job of your migration scripts to update the database from its previous state to the state expected by the current PHP model classes.
 
-The installer will execute any migration scripts that are named with a version _greater than_ the old version of the installed package, but _less then or equal to_ the version of the package being run.
+The installer will execute any migration scripts that are named with a version _less than or equal to_ the new version of the package being upgraded.  For example, if you upgrading from version 1.0.0 to version 2.0.0 of a package, then the migration named `2.0.0.php` will be run.
 
 See the [Tutorial on using Custom Database Tables](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Custom-Database-Tables)
