@@ -41,10 +41,4 @@ The placeholders will be stripped and replaced with `[[++assets_url]]` when the 
 
 Be especially vigilant about this if you are using a lot of HTML templates and chunks that reference asset URLs.  You may need to pass this value as a placeholder via http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.getchunk[getChunk()] or http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.parsechunk[parseChunk()]
 
-===  Package Info ===
-
-Your project's https://github.com/craftsmancoding/repoman/wiki/composer.json[composer.json] should contain all your package's info, including any path customizations. This information is necessary for successful package installations.
-
-===  Elements (Templates, Snippets, Chunks, TVs) ===
-
-Save your elements in your project's elements/ directory and add [DocBlocks] to each file.  This helps make your code better documented!
+See https://github.com/craftsmancoding/repoman/wiki/composer.json[composer.json] for more information.
