@@ -7,3 +7,5 @@ Exporting can be complex because it revolves around database queries, and those 
 * All other Objects (e.g. System Settings) are created as JSON arrays, either in your `database/objects/` directory or as seed data inside `database/seeds/`. 
 
 ## Examples
+
+When exporting elements (e.g. Plugins or Templates), Repoman will automatically associate the common related objects (namely plugin-events and TVs)
