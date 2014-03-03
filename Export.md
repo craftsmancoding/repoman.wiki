@@ -9,3 +9,7 @@ Exporting can be complex because it revolves around database queries, and those 
 ## Examples
 
 When exporting elements (e.g. Plugins or Templates), Repoman will automatically associate the common related objects (namely plugin-events and TVs)
+
+    php repoman export /path/to/my/package --classname=modTemplate
+
+    php repoman export /path/to/my/package --classname=modSnippet '--where={"name":"SomeSnippet"}'
