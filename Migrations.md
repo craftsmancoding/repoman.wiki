@@ -25,12 +25,13 @@ When updating a package, PHP's version_compare() function is used to compare the
 
 ## Development Usage
 
-When using the Repoman custom manager page (CMP) or the `repoman` command-line utility to install or migrate your package, the following files are executed in order:
+In order to ensure a fresh copy of the database in its most recent state on a dev machine, you may need to run `repoman uninstall` followed by `repoman install` -- this will destroy wall your custom tables and data, so please perform these operations with care.  If you need to populate the database using sample data, then specify one or more seed directories in your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) in the "seeds_path" attribute. The version-specific migrations are not evaluated during install or uninstall operations.
 
-* **uninstall.php** (reset the database state: get a clean slate)
-* **install.php** (install any modifications)
+You can also load up seed data by specifying comma-separated paths in the "seeds_path" command-line argument.  This is useful if you want a dev environment to load up different sample data than a production environment.
 
-This ensures a fresh copy of the database in its most recent state.  If you need to populate the database using sample data, then specify one or more seed directories in your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) in the "seeds_path" attribute. The version-specific migrations are not evaluated during install or uninstall operations.
+`php repoman install /path/to/mypkg '--seeds_path=model/seeds/base,model/seeds/dev'
+
+Note that if you supply the "seeds_path" attribute via the command line, your values will override the values defined in the composer.json file.
 
 ## Sample install.php
 
