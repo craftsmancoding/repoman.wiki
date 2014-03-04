@@ -29,7 +29,7 @@ In order to ensure a fresh copy of the database in its most recent state on a de
 
 You can also load up seed data by specifying comma-separated paths in the "seeds_path" command-line argument.  This is useful if you want a dev environment to load up different sample data than a production environment.
 
-`php repoman install /path/to/mypkg '--seeds_path=model/seeds/base,model/seeds/dev'
+    php repoman install /path/to/mypkg '--seeds_path=model/seeds/base,model/seeds/dev'
 
 Note that if you supply the "seeds_path" attribute via the command line, your values will override the values defined in the composer.json file.
 
