@@ -2,7 +2,7 @@ Technically, MODX doesn't use [migrations](http://en.wikipedia.org/wiki/Schema_m
 
 ## Special Files
 
-By default, your migrations live inside `model/migrations/` (you can configure your "model_path" attribute inside your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json))
+Repoman will look for your migrations inside `model/migrations/` (you can configure your "model_path" attribute inside your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json))
 
 * **install.php** : represents the baseline of your database for a fresh install.  This file typically contains calls to MODx's [createObjectContainer()](http://rtfm.modx.com/xpdo/2.x/class-reference/xpdomanager/xpdomanager.createobjectcontainer) 
 * **uninstall.php** : clear out any custom database tables or modifications. This file typically contains calls to [removeObjectContainer()](http://rtfm.modx.com/xpdo/2.x/class-reference/xpdomanager/xpdomanager.removeobjectcontainer)
