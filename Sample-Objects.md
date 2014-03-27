@@ -2,14 +2,15 @@ These are sample object data structures that you could save in your `database/ob
 
 You can examine the output of the [Export](https://github.com/craftsmancoding/repoman/wiki/Export) function to generate these files for you from existing data.  You can also use Repoman's "Look" function to examine object structure along with their relations.
 
-## modMenu
+## Custom Manager Page (modMenu)
 
 This example is attached to an action, so this is how you would build a Custom Manager Page.
 
     <?php
     /**
-    * The menu 'text' and 'description' fields should be Lexicon keys.
-    */
+     * This file must be named modMenu.php and stored in your model/seeds/ directory
+     * The menu 'text' and 'description' fields should be Lexicon keys.
+     */
     return array(
        array(
            'text' => 'moxycart',
