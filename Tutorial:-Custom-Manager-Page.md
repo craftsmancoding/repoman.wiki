@@ -45,3 +45,11 @@ The action you create will point to a "primary controller", which is a file that
 You'll see how we use these bits later on, but now you know at least a bit about what to expect inside a MODX manager controller.
 
 --------------------------------------------
+
+## JSON Controller
+
+The *$scriptProperties* array passed to the process() method includes the $_GET and $_POST arrays.  You can test this by returning the contents of the array:
+
+    public function process(array $scriptProperties = array()) {
+        return '<pre>'.print_r($scriptProperties, true).'</pre>';
+    }
