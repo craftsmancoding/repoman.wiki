@@ -13,7 +13,7 @@ Once you've loaded the autoload.php, you can instantiate classes from your vendo
 
 ## Autoloading Your Model Classes
 
-You can edit your composer.json file to map to your own model classes.  Here's the "old-school" directory structure familiar to devs who have examined installed MODx components:
+You can edit your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) file to map to your own model classes.  Here's the "old-school" directory structure familiar to devs who have examined installed MODx components:
 
     {
         "autoload": {
@@ -31,7 +31,7 @@ A more "modern" directory structure avoids the "Department of Redundancy Departm
     }
 
 
-WARNING: Remember to run `composer dump-autoload` after editing your composer.json's autoload configuration.
+WARNING: Remember to run `composer dump-autoload` after editing your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) autoload configuration.
 
 ## Gotchas with the "use" Keyword
 
