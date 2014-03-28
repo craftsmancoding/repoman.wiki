@@ -45,7 +45,7 @@ If you set these to false, you can have a manager controller that outputs only n
 
 You'll see how we use these bits later on, but now you know at least a bit about what to expect inside a MODX manager controller.
 
-## MODX Actions (modAction)
+### MODX Actions (modAction)
 
 MODX actions are what define controllers.  Although you may have lots of controller classes in your project, MODX won't be aware of them until you create some actions in the database.
 
@@ -70,7 +70,7 @@ If the namespace's path is defined as /html/core/components/your_pkg/controllers
 
 Generally, you don't want to define an action that uses a controller with a slash in the name because it results in weirder classnames which are redundant given the file paths.
 
-## Ext JS
+### Ext JS
 
 In some cases (primarily with Custom Resource Classes), you will need to use Ext JS in order to extend and override existing MODX manager functionality.  Ext JS is a hugely steep learning curve, so avoid it if you can.
 
