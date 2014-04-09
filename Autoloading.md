@@ -1,34 +1,64 @@
-Autoloading is an integral part of [Composer](https://github.com/craftsmancoding/repoman/wiki/Composer) and it can solve some of the problems that exist when trying to execute a package's code in both production and development environments when the directory names and structure may be different.   
+Autoloading is an integral part of [Composer](https://github.com/craftsmancoding/repoman/wiki/Composer) and the "new PHP".  It can solve some of the problems that exist when trying to execute a package's code in both production and development environments when the directory names and structure may be different.   
 
-For autoloading to work, you just need to include your project's `/vendor/autoload.php` file.  When developing in MODX (and using Repoman), the trick is juggling the fact that your paths will be different while developing than they will in any production environment where your MODx package might get deployed.  
+For autoloading to work, you need to do a few things: 
+
+* Organize your project so your classnames and PHP namespaces correspond to your directory structure.
+* Define a valid "autoload" scheme in your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) file.
+* Run `composer install` or re-run `composer update` to ensure that the autoload files are regenerated.
+* Include your project's `/vendor/autoload.php` file in any code where you want classes to be autoloaded.
+
+Let's go through this to-do list, starting with the last item because it's the simplest.
 
 ## Repoman Conventions
 
-The simplest way to locate your autoload file while developing a MODX package using Repoman is to use code like the following:
+Remember the trick to including any file when using Repoman is to leverage getOption so it returns your local directory when developing and the production directory when the code is installed via package.  Here you can see an example of including your `vendor/autoload.php` file:
 
-    $src_dir = $modx->getOption('myvendor/mypackage.src_dir','', MODX_CORE_PATH.'components/myvendor/mypackage/');
-    require_once $src_dir.'vendor/autoload.php';
+    $core_path = $modx->getOption('myvendor/mypackage.core_path','', MODX_CORE_PATH.'components/mypkg/');
+    require_once $core_path.'vendor/autoload.php';
 
-Once you've loaded the autoload.php, you can instantiate classes from your vendor directory without having to explicitly include or require them.
+In a perfect world, this is the only file you would need to include.
+
+## Folder Structure vs. composer.json
+
+Let's look at a couple common scenarios.
+
+### Standard ###
+
+The MODX standard is to put all of xPDO's ORM classes into your packages `model/` directory.  You can generate your xPDO class files in the standard locations and then use the autoload "classmap" attribute in your `composer.json`:
+
+    "autoload": {
+        "classmap":["model/mypkg/"]
+    }
+
+Once you re-run `composer update`, any classes you have inside your `model/mypkg/` directory can simply be instantiated with no need to include them first. 
+
+For example, your file might be `model/mypkg/something.class.php`, and it contains `<?php class Something { ... } ?>`, inside your Plugins, Snippets or other code, you can use that class simply by referencing the class name:
+
+    <?php
+    // as long as you've included vendor/autoload.php somewhere, instantiation will automatically trigger
+    // the file to be included:
+    $Something = new Something();
+    ?>
+
+The bigger your project, the more classes you might have, and the greater need for autoloading.
 
 ## Autoloading Your Model Classes
 
 You can edit your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) file to map to your own model classes.  Here's the "old-school" directory structure familiar to devs who have examined installed MODx components:
 
-    {
+
         "autoload": {
-            "classmap":["core/components/mypkg/model/mypkg/"]
+            "classmap":["model/mypkg/"]
         },
-    }
+
 
 A more "modern" directory structure avoids the "Department of Redundancy Department" folder names and simply puts your component files into a named directory such as "src/", all you need to do is tell Repoman where this directory is located by setting the *src_dir* attribute:
 
-    {
+
         "autoload": {
             "classmap":["src/model/mypkg/"]
-        },
-        "src_dir": "src/",
-    }
+        }
+
 
 
 WARNING: Remember to run `composer dump-autoload` after editing your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) autoload configuration.
