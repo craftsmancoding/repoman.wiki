@@ -13,10 +13,10 @@ Let's go through this to-do list, starting with the last item because it's the s
 
 Remember the trick to including any file when using Repoman is to leverage getOption so it returns your local directory when developing and the production directory when the code is installed via package.  Here you can see an example of including your `vendor/autoload.php` file:
 
-    $core_path = $modx->getOption('myvendor/mypackage.core_path','', MODX_CORE_PATH.'components/mypkg/');
+    $core_path = $modx->getOption('myvendor/mypkg.core_path','', MODX_CORE_PATH.'components/mypkg/');
     require_once $core_path.'vendor/autoload.php';
 
-In a perfect world, this is the only file you would need to include.
+In a perfect world, this is the only file you would need to include for PHP to find all of your classes.
 
 ## Folder Structure vs. composer.json
 
@@ -40,25 +40,59 @@ For example, your file might be `model/mypkg/something.class.php`, and it contai
     $Something = new Something();
     ?>
 
-The bigger your project, the more classes you might have, and the greater need for autoloading.
+If you have more than one subfolder for your model classes, simply add them to the autoload classmap array and re-run `composer update`:
 
-## Autoloading Your Model Classes
+    "autoload": {
+        "classmap":[
+            "model/mypkg/",
+            "model/subpkg/",
+            "model/somethingelse/"
+        ]
+    }
 
-You can edit your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) file to map to your own model classes.  Here's the "old-school" directory structure familiar to devs who have examined installed MODx components:
+### PHP Namespaces ####
 
+The most powerful use of autoloading (in my opinion) comes when you use [PHP namespaces](http://www.php.net/manual/en/language.namespaces.php).  Remember: these are *not* MODX namespaces.  PHP namespaces help avoid naming collisions that would otherwise occur if you tried to load two classes with the same name.
 
-        "autoload": {
-            "classmap":["model/mypkg/"]
-        },
+To use PHP namespaces, declare the namespace at the beginning of your class file:
 
+    <?php
+    namespace MyPkg;
+    class Something {
+        // ... etc...
+    ?>
 
-A more "modern" directory structure avoids the "Department of Redundancy Department" folder names and simply puts your component files into a named directory such as "src/", all you need to do is tell Repoman where this directory is located by setting the *src_dir* attribute:
+To instantiate this class, you would need to include the file, and then instantiate it like this:
 
+    <?php
+    $Obj = new MyPkg\Something();
+    ?>
 
-        "autoload": {
-            "classmap":["src/model/mypkg/"]
-        }
+It takes some time to get used to the backslash.  In order to have these classes discovered by autoloading, the recommended usage is to rely on the [PSR-4](http://www.php-fig.org/psr/psr-4/) naming specification.  I'll spare you the headaches and cut right to an example.  
 
+Imagine your "MyPkg\Something" class is saved inside `model/Something.php`.  You need to tell composer's autoloading to look there by defining the following autoload:
+
+    "autoload": {
+        "psr-4": {"MyPkg\\": "model/"}
+    }
+
+Pay close attention to a couple things: you need to use double back-slashes when referencing the classname in your composer.json, so you see "MyPkg\\" and *not* "MyPkg\" -- this is because the backslash escapes the character that follows it, so you end up with invalid JSON if don't use double backslashes.  
+
+*Do not using a ".class.php" extension when using PSR-4 autoloading.* That particular MODX convention that is not compatible with psr-4 autoloading, so if you decide to use PHP namespaces and autoload your classes this way, then you are forgoing usage of MODX's simple [getService](http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.getservice) loading mechanism.
+
+### Avante Guard ###
+
+It's perfectly acceptable to mix both "classmap" and "psr-4" autoloading in your project.  Consider the following example:
+
+    "autoload": {
+        "classmap":[
+            "model/orm/moxycart/",
+            "model/orm/foxycart/"
+        ],
+        "psr-4": {"Moxycart\\": "model/"}
+    }
+
+In this case, I have moved xPDO's ORM class files from the standard locations inside of `model/` into a dedicated `orm/` directory.  This is because they are not traditional model classes which you might be used to if you have worked with an MVC framework such as CodeIgniter or Laravel.  xPDO's ORM files define objects and attributes at a very granular level and those classes are therefore not ideal for housing functions that operate on your collections as a whole.
 
 
 WARNING: Remember to run `composer dump-autoload` after editing your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) autoload configuration.
