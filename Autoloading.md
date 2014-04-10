@@ -4,7 +4,7 @@ For autoloading to work, you need to do a few things:
 
 * Organize your project so your classnames and PHP namespaces correspond to your directory structure.
 * Define a valid "autoload" scheme in your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) file.
-* Run `composer install` or re-run `composer update` to ensure that the autoload files are regenerated.
+* Run `composer dump-autoload` to ensure that the autoload files are regenerated. (Alternatively, you can go through the `composer install` or re-run `composer update` to update things in addition to the autoload files).
 * Include your project's `/vendor/autoload.php` file in any code where you want classes to be autoloaded.
 
 Let's go through this to-do list, starting with the last item because it's the simplest.
@@ -30,7 +30,7 @@ The MODX standard is to put all of xPDO's ORM classes into your packages `model/
         "classmap":["model/mypkg/"]
     }
 
-Once you re-run `composer update`, any classes you have inside your `model/mypkg/` directory can simply be instantiated with no need to include them first. 
+Once you run `composer dump-autoload` and include the `vendor/autoload.php`, any classes you have inside your `model/mypkg/` directory can simply be instantiated with no need to include them first. 
 
 For example, your file might be `model/mypkg/something.class.php`, and it contains `<?php class Something { ... } ?>`, inside your Plugins, Snippets or other code, you can use that class simply by referencing the class name:
 
@@ -97,9 +97,11 @@ In this case, I have moved xPDO's ORM class files from the standard locations in
 
 WARNING: Remember to run `composer dump-autoload` after editing your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) autoload configuration.
 
+-------
+
 ## Gotchas with the "use" Keyword
 
-You need to keep a couple caveats in mind regarding the "use" keyword and MODx, particularly when it comes to Plugins and Snippets.  The thing to remember is that _all of your Plugin and Snippet code is cached before it is executed, even if you are using a static element._  
+You need to keep a couple caveats in mind regarding the "use" keyword and MODx, particularly when it comes to Plugins and Snippets.  The thing to remember is that _all of your Plugin and Snippet code is *cached as a function* before it is executed, even if you are using a static element._  
 
 That means that a Snippet that tries to use the "use" keyword:
 
@@ -147,27 +149,23 @@ Or, you would need to include a separate file from your Snippet, e.g.
     /**
      * @name MySnippet
      */
-    $src_dir = $modx->getOption('myvendor/mypackage.src_dir','', MODX_CORE_PATH.'components/myvendor/mypackage/');
-    require_once $src_dir.'vendor/autoload.php';
+    $core_path = $modx->getOption('myvendor/mypackage.core_path','', MODX_CORE_PATH.'components/mypackage/');
+    require_once $core_path.'vendor/autoload.php';
 
     // loaded by the autoloader if you have specified the proper autoloader classmap in your composer.json
     $MyModel = new MyModel(); 
     return $MyModel->do_something(); 
 
-Once you are calling a separate file, 
+The same general issue affects plugins.  See [Issue 11129](https://github.com/modxcms/revolution/issues/11129)
 
 
-## Plugins
+### Where to Include your Autoload ###
 
-You can rely on autoloading of your own 
-Autoloading in plugins 
+All of this begs the question of where can you put your _one include statement_ to rule them all?  There is not yet a perfect solution, but here are some options:
 
-    foreach ($modx->pluginCache as $pluginid => $def) {
-        if ($def['name'] == 'MyPlugin') {
-            require_once dirname(dirname(dirname(dirname(MODX_BASE_PATH.$def['static_file'])))).'/vendor/autoload.php';         
-        }
-    }
+1. Inside any plugin or snippet or controller that requires it.  It's not nearly as elegant, but it's easier for another developer to follow your tracks.
+1. Inside the MODX config.inc.php file.  This does get loaded during every request, but it's a poor solution for several reasons: unlike other systems, MODX will regenerate its config file during updates (everything in it except the contents of the `$config_options` and `$driver_options` arrays.  This would potentially remove your include statement and wreak havoc.  Besides, you can't write a package that would update the config file.
+1. Inside a `metadata.mysql.php` file.  These files get included when you run the [addPackage](http://rtfm.modx.com/xpdo/2.x/class-reference/xpdo/xpdo.addpackage) or [addExtensionPackage](http://rtfm.modx.com/revolution/2.x/administering-your-site/settings/system-settings/extension_packages) functions.  It may get destroyed if you need to alter your database schema, but it is a file that gets loaded very early on and it is under your control.
+1. Inside a plugin.  In MODX 2.2.x, the *OnInitCulture* event is the event that fires the earliest, but this may not be early enough to handle every case (e.g. Dashboard widgets might execute prior to this event).
 
-See [Issue 11129](https://github.com/modxcms/revolution/issues/11129)
-
-## Snippets
+None of these options are perfect, but I would recommend to either number 3 or number 4, just be sure you comment it in your code.
