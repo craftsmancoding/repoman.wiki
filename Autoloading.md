@@ -162,11 +162,14 @@ The same general issue affects plugins.  See [Issue 11129](https://github.com/mo
 
 ### Where to Include your Autoload ###
 
-All of this begs the question of where can you put your _one include statement_ to rule them all?  Here are some options:
+All of this begs the question of where can you put your _one include statement_ to rule them all?  Here are two recommended options:
 
-1. Inside any plugin or snippet or controller that requires it.  It's not nearly as elegant, but it's easier for another developer to follow your tracks.
-1. Inside the MODX config.inc.php file.  This does get loaded during every request, but it's a poor solution for several reasons: unlike other systems, MODX will regenerate its config file during updates (everything in it except the contents of the `$config_options` and `$driver_options` arrays.  This would potentially remove your include statement and wreak havoc.  Besides, you can't write a package that would update the config file.
 1. Inside a `metadata.mysql.php` file.  These files get included when you run the [addPackage](http://rtfm.modx.com/xpdo/2.x/class-reference/xpdo/xpdo.addpackage) or [addExtensionPackage](http://rtfm.modx.com/revolution/2.x/administering-your-site/settings/system-settings/extension_packages) functions.  It may get destroyed if you need to alter your database schema, but it is a file that gets loaded very early on and it is under your control.
 1. Inside a plugin.  In MODX 2.2.x, the *OnInitCulture* event is the event that fires the earliest, but this may not be early enough to handle every case (e.g. Dashboard widgets might execute prior to this event).
 
-None of these options are perfect, but I would recommend to either number 3 or number 4, just be sure you comment it in your code.
+These options are not perfect, but they will work.  You may also consider adding the `include 'vendor/autoload.php';` statements to any code that needs to include other files.  It's not nearly as clean, but it is more visible.
+
+Do not do any of the following:
+
+1. Do not modify your MODX config.inc.php file.  This does get loaded during every request, but it's a poor solution for several reasons: unlike other systems, _MODX will regenerate its config file during updates_ (everything in it except the contents of the `$config_options` and `$driver_options` arrays).  This means your modifications get overwritten.  Besides, you can't write a package that would update the config file.
+1. Do not modify your MODX index.php -- it's hacky and again, you cannot reliably deploy a package that requires custom modifications there.
