@@ -9,7 +9,7 @@ Repoman's configuration options extends the `composer.json` array structure via 
 
 ------------
 
-## Configuration Attributes
+## Definitions
 
 The following configuration options are supported.
 
