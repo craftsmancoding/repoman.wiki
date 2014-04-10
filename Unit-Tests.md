@@ -81,6 +81,7 @@ Save the following code as `tests/myTest.php`.  PHPUnit will look for a special 
         // Add more tests here, just begin your function names with "test":
     }
 
+----------
 
 ## Running your Tests
 
@@ -104,7 +105,7 @@ To run only the tests in a single testing class, just specify the file name:
 
 #Related Configuration
 
-In case you are wondering, your `tests/` directory is not included in the package build.  This is because Repoman lets you omit any file or directory from the build, and the test directory is one of the default directories that gets skipped.  If you rename your tests directory or you want to omit other directories from the build, just update the array for "omit" in your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json)
+Repoman does not include your `tests/` directory when your package is built.  This is because Repoman lets you omit any file or directory from the build, and the "test" directory is one of the default directories that gets skipped.  If you rename your tests directory or you want to omit other directories from the build, just update the "omit" array in your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json)
 
     "extra": {
         "omit": ["mytests"]
