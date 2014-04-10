@@ -76,9 +76,20 @@ Imagine your "MyPkg\Something" class is saved inside `model/Something.php`.  You
         "psr-4": {"MyPkg\\": "model/"}
     }
 
-Pay close attention to a couple things: you need to use double back-slashes when referencing the classname in your composer.json, so you see "MyPkg\\" and *not* "MyPkg\" -- this is because the backslash escapes the character that follows it, so you end up with invalid JSON if don't use double backslashes.  
+If your project uses sub-folders, they need to also use sub-namespaces.  For example, a file saved as `model/sub/Thing.php` would need to declare its namespace and class as:
 
-*Do not using a ".class.php" extension when using PSR-4 autoloading.* That particular MODX convention that is not compatible with psr-4 autoloading, so if you decide to use PHP namespaces and autoload your classes this way, then you are forgoing usage of MODX's simple [getService](http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.getservice) loading mechanism.
+    <?php 
+    namespace MyPkg\Sub;
+    class Thing {
+
+in order to be located by PSR-4 autoloading.  Instantiating a class like that would need to include the sub-namespace:
+
+    $Obj = new MyPkg\Sub\Thing();
+
+Pay close attention to a couple things: you need to use double back-slashes when referencing the classname in your composer.json, i.e. "MyPkg\\" *not* "MyPkg\" -- this is because a backslash escapes the character that follows it, so you end up with invalid JSON if don't use double backslashes.  
+
+*Do not using ".class.php" as an extension when using PSR-4 autoloading.* That particular MODX convention that is not compatible with PSR-4 autoloading, so if you decide to use PHP namespaces and autoload your classes this way, then you are forgoing usage of MODX's simple [getService](http://rtfm.modx.com/revolution/2.x/developing-in-modx/other-development-resources/class-reference/modx/modx.getservice) loading mechanism.
+
 
 ### Avante Guard ###
 
