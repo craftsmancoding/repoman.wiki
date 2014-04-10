@@ -9,6 +9,7 @@ Repoman can be run from the command line by calling the `repoman` file with vari
 * build        - Build a MODX transport package
 * export       - Export elements and objects from MODX into your repository filesystem
 * graph        - View an object's data structure
+* help         - Get help on any command
 * import       - Import elements and objects from the filesystem into MODX 
 * install      - Installs a dev version of your AddOn from its files in the filesystem
 * migrate      - Manipulate database structure
