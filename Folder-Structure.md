@@ -9,7 +9,7 @@ One of Repoman's primary goals was a simplified folder structure to save time du
 * `elements/` : this directory contains folders for your `chunks/`, `plugins/`, `snippets/`, `templates/`, and `tvs/`. 
 * `index.class.php` : This kicks off requests to a CMP and funnels manager requests to the `connectors/` directory (only use this if your package supports a CMP).
 * `lexicon/` : Contains translation strings. MODx does not allow configuration here: the name and location are fixed.
-* `model/` : this directory is the de-facto MODX standard for class files describing your data model.
+* `model/` : this directory is the de-facto MODX standard for class files describing your data model and it is used as a base for the "schema:write" and "schema:parse" functions.  You can customize this using the "orm_path" setting.
 * `readme.md` : this file is used by Github et al to describe your package.  Do not neglect this important piece of documentation!
 * `tests/` : this directory contains unit tests, e.g. used by [phpunit](http://phpunit.de/)
 * `vendor/` : this directory is where [Composer](https://getcomposer.org/) installs package dependencies.  You should reference this folder in your `.gitignore`.
