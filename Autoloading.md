@@ -70,7 +70,7 @@ To instantiate this class, you would need to include the file, and then instanti
 
 It takes some time to get used to the backslash.  In order to have these classes discovered by autoloading, the recommended usage is to rely on the [PSR-4](http://www.php-fig.org/psr/psr-4/) naming specification.  I'll spare you the headaches and cut right to an example.  
 
-Imagine your "MyPkg\Something" class is saved inside `model/Something.php`.  You need to tell composer's autoloading to look there by defining the following autoload:
+Imagine this "MyPkg\Something" class is saved inside `model/Something.php`.  You need to tell composer's autoloading to look there by defining the following autoload:
 
     "autoload": {
         "psr-4": {"MyPkg\\": "model/"}
