@@ -1,4 +1,4 @@
-Repoman's configuration options extends the `composer.json` array structure via its "extra" node -- that's the spot that composer has reserved for third-party applications such as Repoman (lucky us!).  For example:
+Repoman's configuration options extends the [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) array structure via its "extra" node -- that's the spot that composer has reserved for third-party applications such as Repoman (lucky us!).  For example:
 
     {
         "extra": {
@@ -6,6 +6,8 @@ Repoman's configuration options extends the `composer.json` array structure via 
             "namespace":"mynamespace"
         }
     }
+
+See [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) for examples of valid files.
 
 ------------
 
