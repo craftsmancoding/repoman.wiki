@@ -2,7 +2,7 @@ Repoman (and Composer) were designed to help you product testable code.  The mos
 
 ## Sample Test Class
 
-Save the following code as `tests/myTest.php`
+Save the following code as `tests/myTest.php`.  PHPUnit will look for a special function name before running the test functions in the class: **setUpBeforeClass**.  We can use that function to instantiate an instance of MODX and store it as a class variable for our tests.  The following should be a useful template for creating test classes for your projects.
 
     <?php
     /**
