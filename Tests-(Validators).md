@@ -9,16 +9,10 @@ To simplify things, Repoman can include a single test file from `core/components
 
 ## Sample install.php File
 
-This example tests the target MODX environment to ensure that it has an appropriately high MODX and PHP version.  The package `config.php` has the following two custom entries:
+TODO
 
-    <?php
-    // config.php
-    return array(
-        'package_name' => 'Example Package',
-        // ...etc ... 
-        'min_version_modx' => '2.2.10',
-        'min_version_php' => '5.7.0',
-    );
+This example tests the target MODX environment to ensure that it has an appropriately high MODX and PHP version.
+
 
 The install validator can reference these custom configuration settings by referencing the corresponding keys in the `$object` array, e.g. `$object['min_version_modx']`:
 
