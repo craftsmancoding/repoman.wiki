@@ -1,4 +1,10 @@
-Repoman (and Composer) were designed to help you product testable code.  The most popular tool for writing PHP unit tests is [PHPUnit](http://phpunit.de/)
+Repoman (and Composer) were designed to help you product testable code.  The most popular tool for writing PHP unit tests is [PHPUnit](http://phpunit.de/).  It's a command line tool -- sometimes its documentation is lacking, but hopefully the sample below will get you started.  Another tool that is available is called [SimpleTest](http://www.simpletest.org/), but PHPUnit is the standard.  Beginners may find SimpleTest easier to work with because its documentation is clearer.
+
+### Things to remember:
+
+* When we say "tests", we are referring to functions in a test class.  The purpose of these functions are to test things.
+* PHPUnit is a command-line tool: you do not execute its tests from a browser. (You can use [SimpleTest](http://www.simpletest.org/) for that).
+* Writing testable code is a _really_ good habit to get into, but it takes practice and experience to do well.  Try to write your classes and functions so they do one thing, and write them so you can pass in the information they need as arguments (either as arguments to the function or arguments to the class constructor).  That makes it easier to test.
 
 ## Sample Test Class
 
@@ -72,3 +78,5 @@ Save the following code as `tests/myTest.php`.  PHPUnit will look for a special 
     
         // Add more tests here, just begin your function names with "test":
     }
+
+
