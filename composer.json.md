@@ -2,6 +2,8 @@ Rather than relying on its own config file, Repoman ties into composer's config 
 
 ## Basic composer.json File
 
+As a reference, here is a standard `composer.json` file, one that has nothing to do with Repoman whatsoever:
+
     {
         "name": "vendorname/packagename",
         "description": "My Description",
