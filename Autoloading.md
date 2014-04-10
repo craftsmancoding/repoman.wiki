@@ -175,8 +175,8 @@ The same general issue affects plugins.  See [Issue 11129](https://github.com/mo
 
 All of this begs the question of where can you put your _one include statement_ to rule them all?  Here are two recommended options:
 
-1. Inside a `metadata.mysql.php` file.  These files get included when you run the [addPackage](http://rtfm.modx.com/xpdo/2.x/class-reference/xpdo/xpdo.addpackage) or [addExtensionPackage](http://rtfm.modx.com/revolution/2.x/administering-your-site/settings/system-settings/extension_packages) functions.  It may get destroyed if you need to alter your database schema, but it is a file that gets loaded very early on and it is under your control.
-1. Inside a plugin.  In MODX 2.2.x, the *OnInitCulture* event is the event that fires the earliest, but this may not be early enough to handle every case (e.g. Dashboard widgets might execute prior to this event).
+1. Inside a `metadata.mysql.php` file.  These files get included when you run the [addPackage](http://rtfm.modx.com/xpdo/2.x/class-reference/xpdo/xpdo.addpackage) or [addExtensionPackage](http://rtfm.modx.com/revolution/2.x/administering-your-site/settings/system-settings/extension_packages) functions, so this location is viable so long as your package is included in MODX's list of `extension_packages` (see the system setting).  Just remember that this file can get overwritten if you change your database schema, but it is a file that gets loaded very early on and it is under your control.
+1. Inside a plugin.  In MODX 2.2.x, the *OnInitCulture* event is the event that fires the earliest, but this may not be early enough to handle every case (e.g. Dashboard widgets might execute prior to this event), and any command-line usage (e.g. for unit tests) will need to explicitly include the `autoload.php` file.
 
 These options are not perfect, but they will work.  You may also consider adding the `include 'vendor/autoload.php';` statements to any code that needs to include other files.  It's not nearly as clean, but it is more visible.
 
