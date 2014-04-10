@@ -27,9 +27,9 @@ As a reference, here is a standard `composer.json` file, one that has nothing to
         },    
     }
 
+-----------
 
-
-## Thorough composer.json File
+## Repoman composer.json File
 
 Here is an example of a more thorough `composer.json` file, including some Repoman-specific attributes in the "extra" node:
 
