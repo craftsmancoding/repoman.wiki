@@ -158,10 +158,11 @@ Or, you would need to include a separate file from your Snippet, e.g.
 
 The same general issue affects plugins.  See [Issue 11129](https://github.com/modxcms/revolution/issues/11129)
 
+------
 
 ### Where to Include your Autoload ###
 
-All of this begs the question of where can you put your _one include statement_ to rule them all?  There is not yet a perfect solution, but here are some options:
+All of this begs the question of where can you put your _one include statement_ to rule them all?  Here are some options:
 
 1. Inside any plugin or snippet or controller that requires it.  It's not nearly as elegant, but it's easier for another developer to follow your tracks.
 1. Inside the MODX config.inc.php file.  This does get loaded during every request, but it's a poor solution for several reasons: unlike other systems, MODX will regenerate its config file during updates (everything in it except the contents of the `$config_options` and `$driver_options` arrays.  This would potentially remove your include statement and wreak havoc.  Besides, you can't write a package that would update the config file.
