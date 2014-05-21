@@ -1,5 +1,5 @@
-## Basics
-## Composer
+## [[Basics]]
+## [[Composer]]
 
 * [[composer.json]]
 * [[Configuration-Attributes]]

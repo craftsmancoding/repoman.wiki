@@ -1,7 +1,7 @@
 ## [[Basics]]
 ## [[Composer]]
 ## [Tutorials](Tutorial/-Building-a-New-Project)
-## Commands
+## [[Commands]]
 
 * [[build]]
 * [[export]]

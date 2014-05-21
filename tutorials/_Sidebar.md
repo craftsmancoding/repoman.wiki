@@ -1,6 +1,6 @@
 ## [[Basics]]
 ## [[Composer]]
-## Tutorials
+## [[Tutorials]]
 
 * Building Your First Repoman Project
 * Editing an Existing Project
