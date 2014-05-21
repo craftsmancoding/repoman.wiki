@@ -10,7 +10,7 @@ Inside Repoman, "DocBlocks" refer to blocks of documentation, the syntax loosely
 
 Although thorough documentation of your files is encouraged, DocBlocks have a special function when they are parsed by Repoman: Repoman can read the DocBlock and import the file as a MODX object.  This saves time and it ensures that your Elements have better documentation (win-win!).  This only applies to MODX Elements: Snippets, Chunks, Plugins, Templates (and TVs).
 
-Only the _first_ comment block is considered when DocBlocks are parsed by Repoman, and certain standard DocBlock attributes are ignored (e.g. @param, @return, @author).  Some attributes (e.g. `@PluginEvents` inside a plugin) refer to related objects, but mostly the attributes correspond 1 to 1 to the object's properties so that any valid object attribute may be specified as a DocBlock attribute, e.g. @property_preprocess for a Snippet or @templatename for a Template.  The most common attributes are shown below.
+Only the _first_ comment block is considered when DocBlocks are parsed by Repoman, and certain standard DocBlock attributes are ignored (e.g. @param, @return, @author).  Some attributes (e.g. `@PluginEvents` inside a plugin) refer to related objects, but mostly the attributes correspond 1 to 1 to the object properties so that any valid object attribute may be specified as a DocBlock attribute, e.g. @property_preprocess for a Snippet or @templatename for a Template.  The most common attributes are shown below.
 
 == Examples ==
 
@@ -56,6 +56,7 @@ Example
      * @name Bloodline
      * @description Add ?BLOODLINE=1 to your URLs to trigger verbose info to help debug problems, profile speed   issues, and quickly find page components.
      * @PluginEvents OnLoadWebDocument
+     */
 
 The @PluginEvents attribute is special: you can include a comma-separated list of events that the Plugin should be attached to.
 
@@ -82,7 +83,7 @@ When Referencing TVs, you can use the @TVs attribute and comma-separate the name
 
 === Template Variables ===
 
-Template Variables do not use the DocBlock syntax because it simply isn't a good fit for the complex data that a TV definition represents.  A TV definition more closely resembles https://github.com/craftsmancoding/repoman/wiki/Seed-Data[Seed Data] in that it exists as a PHP array.
+Template Variables do not use the DocBlock syntax because it simply is not a good fit for the complex data that a TV definition represents.  A TV definition more closely resembles https://github.com/craftsmancoding/repoman/wiki/Seed-Data[Seed Data] in that it exists as a PHP array.
 
 WARNING: The file name is important! It must match the TV name _exactly_ (it is case sensitive).
 

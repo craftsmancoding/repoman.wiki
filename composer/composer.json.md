@@ -38,7 +38,7 @@ Here is an example of a more thorough `composer.json` file, including some Repom
         "description": "Bloodline is a debugging tool for MODX Revolution that lets you track a rendered page back to its component parts, trace-out any tag, and view information and errors on any page.",
         "type": "library",
         "keywords": ["modx","composer","repository","manager","autoload","git"],
-        "homepage": "https://github.com/craftsmancoding/repoman",
+        "homepage": "https://github.com/craftsmancoding/bloodline",
         "license": "GPL2",
         "authors": [
             {
