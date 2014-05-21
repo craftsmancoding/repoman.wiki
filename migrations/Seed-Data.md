@@ -2,13 +2,13 @@ Your Repoman project may need to load records into the database, for example an 
 
 ## composer.json
 
-If you are going to use seed data in your project, you need to let Repoman know where to look for it.  Define a node in your composer.json named "seeds_path":
+If you are going to use seed data in your project, you need to let Repoman know where to look for it.  Define a node in your composer.json's "extra" node named "seeds_path":
 
     "extra": {
         "seeds_path": ["model/seeds/"]
     }
 
-This is an array: you can define multiple sources of seed data.
+This is an array: you can define multiple sources of seed data.  The values defined in the composer.json should reflect only the seed data that should be included in the production-ready package.  When developing, you may need to augment or override the seeds with your own.
 
 ## File Naming Convention
 

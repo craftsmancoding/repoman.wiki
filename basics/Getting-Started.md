@@ -1,0 +1,1 @@
+To get started using Repoman, first decide what you are going to do with it.  
