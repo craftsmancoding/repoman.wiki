@@ -6,7 +6,7 @@ Get started so you can get started: read the [[Installation]] instructions to ge
 
 ## [[Folder-Structure]]
 
-The first thing to be aware of in a Repoman project is that it expects your project's files and folders to be organized in a certain way.  Like many things in Repoman, customizations can be made in the [[composer.json]], but the default folder structure represents what I felt was the simplest arrangement.  
+The first thing to be aware of in a Repoman project is that it expects your project's files and folders to be organized in a certain way.  Customizations can be made in the [[composer.json]], but the default folder structure represents the simplest arrangement.  
 
 The goal of the folder structure is to keep all of a project's assets together for easy version control and to avoid redundant folder names (the "Department of Redundancy Department" was a problem in old-school MODX development).  The project root contains your `composer.json`, optionally an "assets/" folder where any CSS, Javascript, or images would be stored, an "elements/" folder for your MODX Snippets, Chunks, Templates, and Plugins.
 
