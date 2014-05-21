@@ -7,43 +7,43 @@ Element with the source content in your local repository.  For other objects (e.
 Settings), this will save a copy of the object as an array in your local repository. 
 
 
-Usage:
+## Usage:
 
     php repoman export <pkg_root_dir> --classname=<classname> --where=<json_criteria>
     
 
-Options:
+## Options:
 
-    --classname (string) 
-        Required: you must specify which type of object you are exporting.
+`--classname` (string) 
+Required: you must specify which type of object you are exporting.
 
-    --where (json)
-        This parameter allows you to specify the search criteria for your export. If omitted, getCollection
-        is run without any filter parameters.
+`--where` (json)
+This parameter allows you to specify the search criteria for your export. If omitted, getCollection
+is run without any filter parameters.
 
-    --move (boolean, default false)
-        Affects only elements: if set, the original element will be updated to be a static element
-        with its source in the new location.  If not set, a "snapshot" copy of the element is created
-        and the original is left untouched.
-        
-    --target (string, required)
-        Specify which seed directory where your exported files will be written, relative to your seeds_dir.
-        
-    --package (string)
-        Syntax is a colon-sparated string:
-            <model>:model/:<tableprefix>
-        It's recommended that you instead set the "packages" array in your config.php. See example below.
-        If you have customized the "orm_path" setting, make sure the paths here reflect that!
+`--move` (boolean, default false)
+Affects only elements: if set, the original element will be updated to be a static element
+with its source in the new location.  If not set, a "snapshot" copy of the element is created
+and the original is left untouched.
 
-    --limit (integer)
-        Because recordsets may be large, seed files are limited to a given number of records.  If you find
-        that too many seed files are being created, then increase this number.  If your records are so large
-        that PHP is having a hard time writing or slurping the files, decrease this number.
-        Default: 50
-        
-    --debug (boolean, default false)
-        If set, no action is taken, but the raw SQL query will be returned including a list
-        of results found.
+`--target` (string, required)
+Specify which seed directory where your exported files will be written, relative to your seeds_dir.
+
+`--package` (string)
+Syntax is a colon-sparated string:
+    <model>:model/:<tableprefix>
+It's recommended that you instead set the "packages" array in your config.php. See example below.
+If you have customized the "orm_path" setting, make sure the paths here reflect that!
+
+`--limit` (integer)
+Because recordsets may be large, seed files are limited to a given number of records.  If you find
+that too many seed files are being created, then increase this number.  If your records are so large
+that PHP is having a hard time writing or slurping the files, decrease this number.
+Default: 50
+
+`--debug` (boolean, default false)
+If set, no action is taken, but the raw SQL query will be returned including a list
+of results found.
 
 
 Because its laborious to pass the package parameter via the command-line, it's recommended that you set the 
@@ -58,17 +58,17 @@ Because its laborious to pass the package parameter via the command-line, it's r
     ]
 
 
-Examples:
+## Examples
 
-Exporting a template:
+### Exporting a template
         
     php repoman export /path/to/my/repo --classname=modTemplate '--where={"templatename":"Home Page"}' --target=dev
 
-Exporting Multiple Templates by name:
+### Exporting Multiple Templates by name
 
     php repoman export /path/to/my/repo --classname=modTemplate '--where={"templatename:IN":["Home Page","Contact"]}' --target=dev
 
-Exporting a Plugin with its events:
+### Exporting a Plugin with its events
 
     php repoman export /path/to/my/repo --classname=modPlugin '--graph={"Events":{}}' '--where={"name":"Bloodline"}' --target=prod
 
