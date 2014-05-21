@@ -1,5 +1,6 @@
+## [[Basics]]
+## [[Composer]]
 ## [Tutorials](Tutorial/-Building-a-New-Project)
-
 ## Commands
 
 * [[build]]
@@ -14,4 +15,7 @@
 * [[seed]]       
 * [[uninstall]]  
 * [[update]]     
+
+## [[Migrations]]
+## [Tutorials](Tutorial/-Building-a-New-Project)
 
