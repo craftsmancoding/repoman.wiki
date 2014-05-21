@@ -1,5 +1,6 @@
 ## Basics
 
+* [[Installation]]
 * [[Folder-Structure]]
 * [Code Conventions](Conventions)
 * [[DocBlocks]]

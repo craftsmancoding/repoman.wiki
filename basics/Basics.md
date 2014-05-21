@@ -1,5 +1,9 @@
 To get started using Repoman, it's helpful to have some overview on what it does and how it works.  Here's a run through of what you need to know to understand how Repoman works -- click any heading for more information about a topic, and remember, the [[Tutorials]] are meant to introduce these core concepts to you, so learn by doing once you're ready.
 
+## [[Installation]]
+
+Get started so you can get started: read the [[Installation]] instructions to get things going.
+
 ## [[Folder-Structure]]
 
 The first thing to be aware of in a Repoman project is that it expects your project's files and folders to be organized in a certain way.  Like many things in Repoman, customizations can be made in the [[composer.json]], but the default folder structure represents what I felt was the simplest arrangement.  
