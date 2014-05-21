@@ -4,6 +4,7 @@
 ## [[Commands]]
 
 * [[build]]
+* [[create]]
 * [[export]]
 * [[graph]]
 * [[help]]

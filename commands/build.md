@@ -8,7 +8,7 @@ Usage:
 
     php repoman build <pkg_root_dir>
 
-Make sure you have updated your package's config.php with the latest information.  The following
+Make sure you have updated your package's [[composer.json]] with the latest information.  The following
 configuration details are required for a successful build:
 
 * package_name
@@ -16,7 +16,7 @@ configuration details are required for a successful build:
 * version
 * release
 
-These attributes should be set in your project's composer.json file, however if you are feeling lazy
+These attributes should be set in your project's [[composer.json]] file, however if you are feeling lazy
 you can set the options at run-time using command-line options:
 
     php repoman build <pkg_root_dir> --version=1.0.0 --log_level=4
