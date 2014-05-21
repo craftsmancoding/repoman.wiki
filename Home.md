@@ -24,13 +24,18 @@ Repoman should only be installed in MODX development environments.  It is not in
 
 If you are not a MODX developer or you are not using versioning software, then you have no need of Repoman.
 
-## Conventions
 
-Repman works when you (the developer) follow a few simple [Conventions](https://github.com/craftsmancoding/repoman/wiki/Conventions) in your code.  You can get started with a tutorial:
+--------------
 
-* [Building a New Project](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Building-a-New-Project)
-* [Converting to Repoman](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Converting-to-Repoman)
-* [Gathering MODX Pieces into a Package](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Gathering-MODX-Pieces-into-a-Package)
-* [Custom Database Tables](https://github.com/craftsmancoding/repoman/wiki/Tutorial:-Custom-Database-Tables)
+## Getting Started
+
+Check out the [[Basics]] to get started using Repoman.
+
+Or get started with a tutorial:
+
+* [Building a New Project](Tutorial:-Building-a-New-Project)
+* [Converting to Repoman](Tutorial:-Converting-to-Repoman)
+* [Gathering MODX Pieces into a Package](Tutorial:-Gathering-MODX-Pieces-into-a-Package)
+* [Custom Database Tables](Tutorial:-Custom-Database-Tables)
 
 See some of the [Wiki Pages](https://github.com/craftsmancoding/repoman/wiki/_pages) to learn more about using Repoman!
