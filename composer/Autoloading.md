@@ -2,12 +2,12 @@ Autoloading is an integral part of [Composer](https://github.com/craftsmancoding
 
 For autoloading to work, you need to do a few things: 
 
-* Organize your project so your classnames and PHP namespaces correspond to your directory structure.
+* Organize your project so your classnames and PHP namespaces correspond to your directory structure.  The standard Repoman [[Folder-Structure]] will be compatible with autoloading.
 * Define a valid "autoload" scheme in your [composer.json](https://github.com/craftsmancoding/repoman/wiki/composer.json) file.
 * Run `composer dump-autoload` to ensure that the autoload files are regenerated. (Alternatively, you can go through the `composer install` or re-run `composer update` to update things in addition to the autoload files).
-* Include your project's `/vendor/autoload.php` file in any code where you want classes to be autoloaded.
+* Include your project's `vendor/autoload.php` file in any code where you want classes to be autoloaded.
 
-Let's go through this to-do list, starting with the last item because it's the simplest.
+Let's go through this to-do list, starting with the last item because it is the simplest.
 
 ## Repoman Conventions
 
@@ -16,7 +16,7 @@ Remember the trick to including any file when using Repoman is to leverage getOp
     $core_path = $modx->getOption('myvendor/mypkg.core_path','', MODX_CORE_PATH.'components/mypkg/');
     require_once $core_path.'vendor/autoload.php';
 
-In a perfect world, this is the only file you would need to include for PHP to find all of your classes.
+In a perfect world, this is the only file you would need to include for PHP to find all of your classes.  Review the page on [Coding Conventions](Conventions) for more detail here.
 
 ## Folder Structure vs. composer.json
 
@@ -24,7 +24,7 @@ Let's look at a couple common scenarios.
 
 ### Standard ###
 
-The MODX standard is to put all of xPDO's ORM classes into your packages `model/` directory.  You can generate your xPDO class files in the standard locations and then use the autoload "classmap" attribute in your `composer.json`:
+You may not encounter this until you start working with custom database tables and their counterpart xPDO classes.  The MODX standard is to put all of xPDO's Object-Relational-Mapping (ORM) classes into your packages `model/` directory.  You can generate your xPDO class files in the standard locations and then use the autoload "classmap" attribute in your `composer.json`:
 
     "autoload": {
         "classmap":["model/mypkg/"]

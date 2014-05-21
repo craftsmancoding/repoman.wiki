@@ -1,6 +1,6 @@
 [Composer](https://getcomposer.org/) is a PHP package manager that finally brings something sensible to world of PHP development.  If you find a package on the [Packagist](http://packagist.org/) website, Composer makes it easier to use those libraries in your project.  Composer represents the future of PHP development, and Repoman attempts to make MODx package development compatible with it.
 
-Before you you breathe a sigh of relief, we have to break it to you: Composer has sparse documentation, so for some of us, learning it can be a long and uncomfortable journey indeed.
+Before you you breathe a sigh of relief, we have to break it to you: Composer has sparse documentation, so for some of us, learning it can be a long and uncomfortable journey.  Keep your chin up: you will get it working sooner or later, and you do have the sympathy of many developers who have gone before you.
 
 ## composer.json
 
