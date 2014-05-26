@@ -101,6 +101,104 @@ To run only the tests in a single testing class, just specify the file name:
 
     phpunit tests/myTest.php
 
+
+## phpunit.xml
+
+You can set common options in the **phpunit.xml** file and avoid having to type the options each time you run `phpunit` from the command line.  Here's an example:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <phpunit backupGlobals="false"
+             backupStaticAttributes="false"
+             bootstrap="tests/bootstrap.php"
+             colors="true"
+             convertErrorsToExceptions="true"
+             convertNoticesToExceptions="true"
+             convertWarningsToExceptions="true"
+             processIsolation="false"
+             stopOnFailure="false"
+             syntaxCheck="false"
+    >
+        <testsuites>
+            <testsuite name="Application Test Suite">
+                <directory>./tests/</directory>
+            </testsuite>
+        </testsuites>
+    </phpunit>
+
+Note the `bootstrap="tests/bootstrap.php"` : that file gets loaded when tests are run, so it's a great place to include the necessary MODX class files that you need to run your tests.
+
+### bootstrap.php
+
+Because you don't know exactly where your repository will be installed, it's helpful if you have some code that will find the MODX classes for you regardless of where it is.  
+
+Here is some sample code for **bootstrap.php** that uses a while loop to traverse up the directory tree until it finds a MODX config file:
+
+    <?php
+
+    require_once dirname(dirname(__FILE__)).'/vendor/autoload.php';
+    
+    // Find MODX
+    $docroot = dirname(dirname(dirname(dirname(__FILE__))));
+    while (!file_exists($docroot.'/config.core.php')) {
+        if ($docroot == '/') {
+            die('Failed to locate config.core.php');
+        }
+        $docroot = dirname($docroot);
+    }
+    if (!file_exists($docroot.'/config.core.php')) {
+        die('Failed to locate config.core.php');
+    }
+    
+    include_once $docroot . '/config.core.php';
+    
+    if (!defined('MODX_API_MODE')) {
+        define('MODX_API_MODE', true);
+    }
+    
+    include_once MODX_CORE_PATH . 'model/modx/modx.class.php';
+    
+    /*EOF*/
+
+
+## PHPUnit Setup Fixtures
+
+A sample test class for PHPUnit might look something like this:
+
+    <?php
+    class snippetTest extends \PHPUnit_Framework_TestCase {
+    
+        // Must be static because we set it up inside a static function
+        public static $modx;
+        
+        /**
+         * Load up MODX for our tests.
+         */
+        public static function setUpBeforeClass() {        
+            self::$modx = new \modX();
+            self::$modx->initialize('mgr');
+        }
+
+## Snippets
+
+    /**
+     * Test mySnippet
+     */
+    public function testMySnippet() {
+        // You MUST set $modx as a global variable, or runSnippet will encounter errors!
+        // You have to do this for EACH test function when you are testing a Snippet!
+        global $modx;
+        $modx = self::$modx;
+        
+        $props = array();
+        $props['x'] = 'something';
+        $actual = self::$modx->runSnippet('mySnippet', $props);
+        $expected = 'Some output here';
+        $this->assertEquals($expected, $actual);
+    }
+
+## Output Filters
+
+Output Filters are Snippets, so you can test them.
 ------
 
 #Related Configuration
