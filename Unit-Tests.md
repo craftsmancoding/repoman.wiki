@@ -196,9 +196,24 @@ A sample test class for PHPUnit might look something like this:
         $this->assertEquals($expected, $actual);
     }
 
+WARNING: When running unit tests that must test Snippet output, you must keep your environment in mind.  MAMP in particular may fail if you run the tests as a non-admin user because the admin user is required to write cache files.
+
 ## Output Filters
 
-Output Filters are Snippets, so you can test them.
+Output Filters are Snippets, so you can test them in the same way, just remember
+
+    public function testSecure() {
+        global $modx;
+        $modx = self::$modx;
+        
+        $props = array();
+        $props['options'] = 'something';
+        $props['name'] = 'price';
+        $props['input'] = '29';
+        $actual = $modx->runSnippet('myoutputfilter', $props);
+        $expected = '$29.00';
+        $this->assertEquals($expected, $actual);
+    }
 ------
 
 #Related Configuration
