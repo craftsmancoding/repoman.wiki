@@ -41,6 +41,8 @@ The following configuration options are supported in the "extra" attribute for u
 
 **orm_path**: _(string)_  directory base for where xPDO stores its ORM classes, relevant for use with the addPackage() and addExtensionPackage() methods.  Default "model/".
 
+**omit**: _(array)_ list files or directories relative to package root that should be ignored/omitted from packaging into `core/components/{$packagename}`, e.g. `["builds/"]`.  This is how you can ignore paths and prevent them from cluttering your transport package, e.g. to avoid distributing seed data or screenshots with your package.  Default: `["assets/","screenshots/","tests/","composer.json","composer.lock"]`.  If a value is specified, it will override and replace the default, so if you want to _add_ a file or directory to the default values, you must manually state the default values before appending a value to it.
+
 **require_docblocks**: _(boolean)_ if true, elements must define docblocks in order to be imported.
 
 **seeds_path**: _(array)_ sub-dir(s) relative to **core_path** containing seed data to be imported during build or install operations.  Default: "model/seeds/"
