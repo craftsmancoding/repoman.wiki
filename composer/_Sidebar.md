@@ -6,5 +6,5 @@
 * [[Autoloading]]
 
 ## [Tutorials](Tutorial/-Building-a-New-Project)
-## [Commands](Command-Line)
+## [Commands](Commands)
 ## [[Migrations]]

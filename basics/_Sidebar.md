@@ -5,7 +5,7 @@
 * [Code Conventions](Conventions)
 * [[DocBlocks]]
 
-## [[Composer]]
+## [Composer](Composer)
 ## [Tutorials](Tutorial/-Building-a-New-Project)
-## [Commands](Command-Line)
-## [[Migrations]]
+## [Commands](Commands)
+## [Migrations](Migrations)
