@@ -18,3 +18,5 @@ Due to permissions issues, you may also need to run the commands as an admin use
     cd /path/to/modx/repos/repoman
     sudo composer install
     sudo php repoman install .
+
+It's recommended to use Vagrant or some other emulated environment to avoid these headaches, e.g. http://laravel.com/docs/4.2/homestead
