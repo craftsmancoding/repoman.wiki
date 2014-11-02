@@ -90,7 +90,7 @@ WARNING: The file name is important! It must match the TV name _exactly_ (it is 
     <?php
     return array(
         'type' => 'text', // hidden|text|file|etc...
-        'name' => 'Test',
+        'name' => 'Test', // <-- this must match the file name exactly (minus .php)
         'caption' => 'This is my caption',
         'description' => 'My description',
         'editor_type' => 0,
