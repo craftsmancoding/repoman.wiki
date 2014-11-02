@@ -2,8 +2,11 @@
 
 ## Via MODX Package Manager
 
+This is the usual thing: download the package from the MODX site and install it.
 
 ## Via the Command Line
+
+https://www.youtube.com/watch?v=WPl-KlBYsq8&feature=youtu.be
 
 You can install Repoman via the standard MODx package manager, or you can install Repoman via Repoman (yes, some dog-fooding is possible here).
 
