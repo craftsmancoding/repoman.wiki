@@ -16,11 +16,7 @@ configuration details are required for a successful build:
 * version
 * release
 
-These attributes should be set in your project's [[composer.json]] file, however if you are feeling lazy
-you can set the options at run-time using command-line options:
+These attributes must be set in your project's [[composer.json]] file.  You can set other options at run-time using command-line options, e.g. to assist with debugging.
 
-    php repoman build <pkg_root_dir> --version=1.0.0 --log_level=4
+    php repoman build <pkg_root_dir> --log_level=4
     
-If you need to quote values, you should quote the key and the value, e.g.
-
-    php repoman build <pkg_root_dir> '--package_name=My Package'
