@@ -9,5 +9,5 @@
 * [Custom Manager Pages](Tutorial--Custom-Manager-Page)
 * [Gathering MODX Pieces](Tutorial--Gathering-MODX-Pieces-into-a-Package)
 
-## [Commands](Command-Line)
+## [[Commands]]
 ## [Migrations](Migration Reference)
