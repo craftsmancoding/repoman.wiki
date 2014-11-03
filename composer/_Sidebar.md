@@ -5,6 +5,6 @@
 * [[Configuration-Attributes]]
 * [[Autoloading]]
 
-## [Tutorials](Tutorial/-Building-a-New-Project)
+## [[Tutorials]]
 ## [Commands](Commands)
 ## [[Migrations]]
