@@ -1,6 +1,6 @@
 ## [[Basics]]
 ## [[Composer]]
-## [Tutorials](Tutorial/-Building-a-New-Project)
+## [[Tutorials]]
 ## [[Commands]]
 
 * [[build]]
@@ -18,5 +18,4 @@
 * [[update]]     
 
 ## [[Migrations]]
-## [Tutorials](Tutorial/-Building-a-New-Project)
 
