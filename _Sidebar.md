@@ -1,5 +1,5 @@
 ## [Basics](Basics)
 ## [Composer](Composer)
-## [Tutorials](Tutorial/-Building-a-New-Project)
+## [[Tutorials]]
 ## [Commands](Commands)
 ## [Migrations](Migrations)
