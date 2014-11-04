@@ -1,8 +1,8 @@
 # Spec 1.0
 
-Creating packages MODX Revolution using Composer.  Specification version 1.0
+Creating packages MODX Revolution using Composer for type:modx-package.  Specification version 1.0
 
-Although this specification was written to codify the directory structures used by packages using Repoman, the specification guidelines here are intended to be agnostic of any particular installation utility.
+Although this specification was written to codify the directory structures used by packages using Repoman, the specification guidelines here are intended to be agnostic of any particular installation utility.  Its goal is to define a specification for what a modx-package is and how it is structured.
 
 ## Goals
 
