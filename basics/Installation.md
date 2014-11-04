@@ -7,7 +7,7 @@ alt="Query Overview" width="480" height="360" border="10" /></a>
 
 ## Via MODX Package Manager
 
-This is the usual thing: download the package from the MODX site and install it.
+This is the usual thing: download the package from the MODX site and install it.  However, the recommendation here is to install this via the command line.
 
 ## Via the Command Line
 
@@ -15,11 +15,20 @@ This is the usual thing: download the package from the MODX site and install it.
 You can install Repoman via the standard MODx package manager, or you can install Repoman via Repoman (yes, some dog-fooding is possible here).
 
 1. Clone the Repoman repository from https://github.com/craftsmancoding/repoman to a dedicated directory inside your MODX web root, e.g. "mypackages"
+
+    cd your/modx/public_dir
+    mkdir repos
+    cd repos
+    git clone git@github.com:craftsmancoding/repoman.git
+
 2. Run "composer install" on your new repository to pull in the package dependencies.
+
+    cd repoman
+    composer install
+
 3. Run the command-line repoman tool on the repoman/ directory, e.g. 
 
-
-    php repoman install /home/myuser/public_html/mypackages/
+    php repoman install .
     
 
 
