@@ -30,7 +30,7 @@ In your composer's "extra" attribute, pay close attention to the following:
 
 * **package_name** : this should follow your namespace, but it can use capital letters.  I avoid spaces here (again, sorry for confusion here: I don't know the exact requirements MODX puts on this)
 * **namespace** : this is the MODX namespace.  It should match your sub-folder name *exactly*
-* **Category** : This can be equal to the package_name, but spaces are ok -- this is the most human readable of all of these.
+* **category** : This can be equal to the package_name, but spaces are ok -- this is the most human readable of all of these.
 
 When syncing your project with Git, you must first create the repository (e.g. on Github).  On the command line inside of your package root, run the following commands (substitute your repository URL):
  
