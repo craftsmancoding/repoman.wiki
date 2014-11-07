@@ -46,11 +46,65 @@ The `model/` directory holds sub-directories for xPDO's Object-Relational-Mappin
 
 When developing a MODX package, the package's `composer.json` needs to identify the type: `"type": "modx-package"`.  When Repoman is installed as a composer plugin, it will handle installation of the files into MODX during composer operations.
 
-## Extra
+## Extra : attributes
 
 As referenced, the following parameters can be set in the "extra" node:
 
-* **assets_path** : defines the folder containing assets, default `"assets/"`
-* **core_path** : defines the folder containing main package files (installed to core/{$packagename}/). Default is empty (i.e. the repository root).
-* **controllers_path** : defines the folder containing controller classes.  Default `"controllers/"`
-* **orm_path** : defines the folder containing ORM model sub-directories, default `"model/"`
+**assets_path** : defines the folder containing assets, default `"assets/"`
+
+**core_path** : defines the folder containing main package files (installed to `core/{$packagename}/`). Default is empty (i.e. the repository root).
+
+**controllers_path** : defines the folder containing controller classes.  Default `"controllers/"`
+
+**orm_path** : defines the folder containing ORM model sub-directories, default `"model/"`
+
+**package_name** : _(string)_ Human readable name of the package. 
+
+**namespace** : _(string, required)_ the MODx namespace for the package.  Traditional MODx code will use a single lowercase word without slashes for the [MODX Namespace](http://rtfm.modx.com/revolution/2.x/developing-in-modx/advanced-development/namespaces). If omitted, Repoman will take the package name from Composer's package name, e.g. Repoman would use `packagename` if your Composer package was defined as `vendorname/packagename`.
+
+**version**: _(string)_ MODx packages require a version number to help identify when upgrades are required. The MODx version should be 3 digits, e.g. "1.0.2l".  This is important so MODx when update scripts should be run. This is _not_ the same as the version attribute in the main JSON block, and it is _not_ required to be pegged to a Git tag. (Recommended changes in v2: defer to Git tag)
+
+**release**: _(string)_ indicates the type of version, e.g. "pl", "rc", "dev", or "beta". (Recommended changes in v2: defer to Git tag)
+
+**docs_path**: _(string)_ This directory contains your package documentation, e.g. your license.txt, changelog.txt, and readme.txt.  Default: "docs/".   (Recommended changes in v2: defer README and LICENSE files in repository root)
+
+**chunks_path**: _(string)_ directory relative to **core_path** containing Chunks.  Default "elements/chunks/".
+
+**plugins_path**: _(string)_ directory relative to **core_path** containing Plugins.  Default "elements/plugins/".
+
+**snippets_path**: _(string)_ directory relative to **core_path** containing Snippets.  Default "elements/snippets/".
+
+**templates_path**: _(string)_ directory relative to **core_path** containing Templates.  Default "elements/templates/".
+
+**tvs_path**: _(string)_ directory relative to **core_path** containing Template Variables (TVs).  Default "elements/tvs/".
+
+**orm_path**: _(string)_  directory base for where xPDO stores its ORM classes, relevant for use with the addPackage() and addExtensionPackage() methods.  Default "model/".
+
+**omit**: _(array)_ list files or directories relative to package root that should be ignored/omitted from packaging into `core/components/{$packagename}`, e.g. `["assets/","builds/"]`.  This is how you can ignore paths and prevent them from cluttering your transport package, e.g. to avoid distributing seed data or screenshots with your package.  Default: `["assets/","screenshots/","tests/","composer.json","composer.lock"]`.  If a value is specified, it will override and replace the default, so if you want to _add_ a file or directory to the default values, you must manually state the default values before appending a value to it.
+
+**require_docblocks**: _(boolean)_ if true, elements must define docblocks in order to be imported.
+
+**seeds_path**: _(array)_ sub-dir(s) relative to **core_path** containing seed data to be imported during build or install operations.  Default: "model/seeds/"
+
+**target**: _(string)_ specific path directory where export operations should save data. This attribute is most often passed as a command-line argument.  Default "model/seeds/" 
+
+**build_attributes**: _(hash)_ a data structure defining how the various custom objects are to be installed.
+
+    "build_attributes":{
+        "Currency": {
+            "preserve_keys":true,
+            "update_object":true,
+            "unique_key":true
+        }
+    }
+
+
+Each node inside of "build_attributes" defines a key for the classname and a value which is a hash with the following values:
+
+* preserve_keys : boolean
+* update_object : boolean
+* unique_key : mixed - string for single column, array for compound keys
+* related_object : boolean
+* related_object_attributes : array
+
+**abort_install_on_fail**: _(boolean)_ should package installation halt if vehicles fail? Default: true.
