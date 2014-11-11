@@ -12,7 +12,7 @@ Because the existing Composer tutorials leave something to be desired, let's str
 
 After composer has run, it should create a "vendor" directory.  You should never need to edit the contents of this directory: leave that to composer.
 
-5. Inside your src/ directory, create a file named "MyModel.php":
+5. Inside your `src/` directory, create a file named "MyModel.php":
 
 ```php
 class MyModel {
@@ -24,18 +24,20 @@ class MyModel {
 
 6. Inside your src/ directory, create a file named "index.php":
 
-    <?php
-    // Adjust the path to your vendor/autoload.php as needed
-    require_once dirname(dirname(__FILE__)).'/vendor/autoload.php';
-    $MyModel = new MyModel();
-    print $MyModel->test();
-    ?>
+```php
+<?php
+// Adjust the path to your vendor/autoload.php as needed
+require_once dirname(dirname(__FILE__)).'/vendor/autoload.php';
+$MyModel = new MyModel();
+print $MyModel->test();
+?>
+```
 
 7. Execute your index.php file via the command line (e.g. `php src/index.php`) or hit in in a browser (presuming your package directory is inside a web root).  
 
-The expected result here is that the MyModel.php class should be autoloaded automatically without you having to explicitly require it and the script should output "Hello?" without any special include or require statements.
+The expected result here is that the MyModel.php class should be autoloaded automatically _without you having to explicitly require it_ and the script should output "Hello?" without any special include or require statements.
 
-This is a process you may need to repeat several times while working on your project.  After adding new directories to your autoload-classmap, you will need to refresh the autoload settings by running the following command:
+This is a process you may need to repeat several times while working on your project.  Depending on your setup, you may need to refresh the autoload settings by running the following command:
 
 `composer dump-autoload`
 
@@ -51,20 +53,21 @@ However, Composer does support the MODX convention, so if you want to autoload y
 
 The old-school traditional MODx directory structure would look like this:
 
+```
     "autoload": {
         "classmap":["core/components/mypkg/model/mypkg/"]
     }
+```
 
-However, a simplified directory structure would put our core classes inside a "src/" directory.  To customize your package structure, you will want to set a couple Repoman-specific attributes (i.e. attributes that are not used by composer):
+However, Repoman allows the use of a simplified directory structure would put our core in a subfolder off of our repository root, inside the "model/" directory.  To customize your package structure, you will want to set a couple Repoman-specific attributes (i.e. attributes that are not used by composer):
 
+```
     {
         "autoload": {
-            "classmap":["src/model/mypkg/"]
-        },
-        "src_dir": "src/",
-        "assets_dir" : "assets/",
-        "docs_dir" : "docs/"
+            "classmap":["model/"]
+        }
     }
+```
 
 WARNING: Remember to run `composer dump-autoload` after editing your composer.json's autoload configuration.
 
