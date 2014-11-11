@@ -17,7 +17,7 @@ After composer has run, it should create a "vendor" directory.  You should never
 
     class MyModel {
         public function test() {
-            return 'Hello?';
+           return 'Hello?';
         }
     }
 
@@ -36,7 +36,7 @@ The expected result here is that the MyModel.php class should be autoloaded auto
 
 This is a process you may need to repeat several times while working on your project.  After adding new directories to your autoload-classmap, you will need to refresh the autoload settings by running the following command:
 
-`composer dump-autoload `
+`composer dump-autoload`
 
 Or, if you are using the phar:
 
