@@ -1,3 +1,1 @@
-<div style="color:red">Test</div>
-
-<span style="color:red">red</span>
+|![Info](http://png-5.findicons.com/files/icons/1374/world_of_aqua_candybar/128/the_get_info_icon.png)|This is some information|
