@@ -45,7 +45,7 @@ The following configuration options are supported in the "extra" attribute for u
 
 **require_docblocks**: _(boolean)_ if true, elements must define docblocks in order to be imported.
 
-**seeds_path**: _(array)_ sub-dir(s) relative to **core_path** containing seed data to be imported during build or install operations.  Default: "model/seeds/"
+**seeds_path**: _(array)_ sub-dir(s) relative to **core_path** containing seed data to be imported during build or install operations.  Default: `["model/seeds/"]`
 
 **target**: _(string)_ specific path directory where export operations should save data. This attribute is most often passed as a command-line argument.  Default "model/seeds/" 
 
