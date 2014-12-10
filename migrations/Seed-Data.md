@@ -14,7 +14,7 @@ This is an array: you can define multiple sources of seed data.  The values defi
 
 The syntax for naming your files containing seed data is this:
 
-`classname[.identifier].[php|json]`
+`[ordering_prefix.]classname[.identifier].[php|json]`
 
 For example, if you want to install a MODX page in your project, you would name your file **modResource.php**  Each file may contain a single array representing one object, or it may contain an array of arrays representing a collection of objects.  
 
