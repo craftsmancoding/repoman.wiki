@@ -4,7 +4,7 @@ Build a MODX transport package from the files in the specified repository direct
 submit this transport package to the official directory of MODX Extras ([http://modx.com/extras/](http://modx.com/extras/))
 or you can copy the package to other MODX sites and install it there.
 
-Usage:
+## Usage:
 
     php repoman build <pkg_root_dir>
 
