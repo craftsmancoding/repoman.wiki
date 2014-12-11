@@ -2,8 +2,47 @@ These are sample object data structures that you could save in your `database/ob
 
 You can examine the output of the [Export](https://github.com/craftsmancoding/repoman/wiki/Export) function to generate these files for you from existing data.  You can also use Repoman's "Look" function to examine object structure along with their relations.
 
-## Custom Manager Page (modMenu)
+## Custom Manager Page 
 
+### MODX 2.3
+
+You can define a custom manager page in MODX 2.3 by defining 2 objects: a `modAction` and a `modMenu`
+
+*modAction.php*:
+
+````
+<?php
+return array (
+    'namespace' => 'modxbackup',
+    'controller' => 'index',
+    'haslayout' => 1,
+    'lang_topics' => 'modxbackup:default',
+    'assets' => '',
+    'help_url' =>  '',
+);
+````
+
+*modMenu.php*:
+
+````
+<?php
+return array(
+    array(
+        'text' => 'modxbackup',
+        'description' => 'modxbackup_desc',
+        'parent' => 'components',
+        'action' => 'index',
+        'icon' => '',
+        'menuindex' => 0,
+        'params' => '',
+        'handler' => '',
+        'permissions' => '',
+        'namespace' => 'modxbackup'
+    ),
+);
+````
+
+### MODX 2.2
 This example is attached to an action, so this is how you would build a Custom Manager Page.
 
     <?php
