@@ -6,30 +6,31 @@ You can examine the output of the [Export](https://github.com/craftsmancoding/re
 
 ### MODX 2.3
 
-You can define a custom manager page in MODX 2.3 by defining 2 objects: a `modAction` and a `modMenu`
+You can define a custom manager page in MODX 2.3 by defining 2 objects: a `modAction` and a `modMenu` -- they are linked together by the namespace and controller, e.g. something + index.
 
 *modAction.php*:
 
 ````
 <?php
 return array (
-    'namespace' => 'modxbackup',
+    'namespace' => 'something',
     'controller' => 'index',
     'haslayout' => 1,
-    'lang_topics' => 'modxbackup:default',
+    'lang_topics' => 'something:default',
     'assets' => '',
     'help_url' =>  '',
 );
 ````
 
+Then in the menu
 *modMenu.php*:
 
 ````
 <?php
 return array(
     array(
-        'text' => 'modxbackup',
-        'description' => 'modxbackup_desc',
+        'text' => 'Some Thing', // Lexicon key
+        'description' => 'something_desc', // Lexicon key
         'parent' => 'components',
         'action' => 'index',
         'icon' => '',
@@ -37,7 +38,7 @@ return array(
         'params' => '',
         'handler' => '',
         'permissions' => '',
-        'namespace' => 'modxbackup'
+        'namespace' => 'something'
     ),
 );
 ````
