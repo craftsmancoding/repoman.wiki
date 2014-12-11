@@ -1,10 +1,9 @@
 # Export
 
 Export MODX elements and objects from MODX into your repository.  This functionality 
-exists so you can grab existing MODX data and make it a part of your package.  For Elements
-(Snippets, Chunks, Templates, Plugins, and TVs), this will create a static version of the
-Element with the source content in your local repository.  For other objects (e.g. System
-Settings), this will save a copy of the object as an array in your local repository. 
+makes it easier for you to transition into using Repoman.  You can grab existing MODX data and make it a part of your package.  
+
+For Elements (Snippets, Chunks, Templates, Plugins, and TVs), this will create a static version of the Element with the source content in your local repository.  For other objects (e.g. System Settings), this will save a copy of the object as an array in your local repository. 
 
 
 ## Usage:
