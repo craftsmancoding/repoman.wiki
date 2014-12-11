@@ -3,6 +3,10 @@
 Repoman is a package for [MODX Revolution](http://modx.com/) that makes it easier for developers to develop their own MODX packages or contribute to existing MODX projects.  Its goal is to simplify MODX AddOn development and maintainance: no more headaches and steep learning curves writing custom build scripts or laborious click-work adding objects to the manager in preparation for development. Repoman is taking back the simplicity!
 
 [![Repoman Demo Video](https://raw2.github.com/craftsmancoding/repoman/master/screenshots/video_intro.jpg)](https://www.youtube.com/watch?v=byCNjy4Txfo)
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=byCNjy4Txfo
+" target="_blank"><img src="http://img.youtube.com/vi/byCNjy4Txfo/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 -------------------------------
 
 ## Why is it Needed?
