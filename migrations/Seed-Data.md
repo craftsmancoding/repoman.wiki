@@ -1,12 +1,16 @@
-Your Repoman project may need to load records into the database, for example an action and a menu item, some test data, or maybe you need to load up a custom table with values.  MODX stores Elements (Templates, Snippets, and Plugins) as files inside your repository, but all other types of data is treated as "seed data".  The concept of "seeding a database" is part of data migrations, something first used (?) by [Ruby on Rails](http://edgeguides.rubyonrails.org/migrations.html), and it is being used by other frameworks such as  [Laravel](http://laravel.com/docs/migrations).  It is a powerful and useful way for you to package data with your MODX extra.
+The concept of "database seeding" is part of data migrations, something first used (?) by [Ruby on Rails](http://edgeguides.rubyonrails.org/migrations.html), and it is being used by other frameworks such as  [Laravel](http://laravel.com/docs/migrations).  It is a powerful and useful way for you to package data with your MODX extra.
 
+MODX stores Elements (Templates, Snippets, and Plugins) as regular files inside your repository, but all other objects are treated as "seed data".  Seed files are files (so they can still be edited and version-controlled), but they return arrays of data representing MODX object attributes. 
+ 
 ## composer.json
 
 If you are going to use seed data in your project, you need to let Repoman know where to look for it.  Define a node in your composer.json's "extra" node named "seeds_path":
 
+````
     "extra": {
         "seeds_path": ["model/seeds/"]
     }
+````
 
 This is an array: you can define multiple sources of seed data.  The values defined in the composer.json should reflect only the seed data that should be included in the production-ready package.  When developing, you may need to augment or override the seeds with your own.
 
