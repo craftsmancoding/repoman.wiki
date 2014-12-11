@@ -114,21 +114,3 @@ Name the file *modSystemSetting.php*:
     );
     /*EOF*/
 
-## modAction
-
-Name the file modAction.php -- this is useful for defining additional controllers that do not appear in the menu.
-
-    <?php
-    /**
-     * This action defines a controller that handles querying for a resource's children.
-     */
-    return array (
-        //'action' => 0, // Omit this so that it will inherit from the related object
-        'namespace' => 'lunchbox',
-        'controller' => 'children',
-        'haslayout' => 0,
-        'lang_topics' => 'lunchbox:default',
-        'assets' => '',
-        'help_url' =>  '',
-    )
-    /*EOF*/
