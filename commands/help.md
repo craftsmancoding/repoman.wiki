@@ -1,17 +1,21 @@
-gghj ghkj  hjkg j jkh g
+# Help
 
-|INFO|
-|-----|
-|![Info](http://png-5.findicons.com/files/icons/1374/world_of_aqua_candybar/128/the_get_info_icon.png) This is some information|
+Type the function name you would like more information on -- the result will generate a page on the command line not unlike the pages here on the wiki.
 
-<table>
-  <tr>
-    <td>One</td>
-    <td>Two</td>
-  </tr>
-  <tr>
-    <td colspan="2">Three</td>
-  </tr>
-</table>
+## Usage:
 
-hhklhkl jhljkh kl kljhj jkl
+`php repoman help <function>`
+
+
+### Available Functions:
+
+* build
+* import
+* export
+* graph
+* install
+* migrate
+* schema:write
+* schema:parse
+* uninstall
+* update
