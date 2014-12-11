@@ -37,7 +37,7 @@ xPDO does not detect foreign key relationships: you will have to modify your XML
     left defined by the parent environment not forced by this script.
 
 
-Examples:
+### Examples:
 
 Write an XML schema file from all database tables whose names begin with "mypre_":
 
