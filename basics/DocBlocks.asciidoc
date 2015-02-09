@@ -10,14 +10,14 @@ Inside Repoman, "DocBlocks" refer to blocks of documentation, the syntax loosely
 
 Although thorough documentation of your files is encouraged, DocBlocks have a special function when they are parsed by Repoman: Repoman can read the DocBlock and import the file as a MODX object.  This saves time and it ensures that your Elements have better documentation (win-win!).  This only applies to MODX Elements: Snippets, Chunks, Plugins, Templates (and TVs).
 
-Only the _first_ comment block is considered when DocBlocks are parsed by Repoman, and certain standard DocBlock attributes are ignored (e.g. @param, @return, @author).  Some attributes (e.g. `@PluginEvents` inside a plugin) refer to related objects, but mostly the attributes correspond 1 to 1 to the object properties so that any valid object attribute may be specified as a DocBlock attribute, e.g. @property_preprocess for a Snippet or @templatename for a Template.  The most common attributes are shown below.
+Only the _first_ comment block is considered when DocBlocks are parsed by Repoman, and certain standard DocBlock attributes are ignored (e.g. @param, @return, @author, etc.).  Some attributes (e.g. `@PluginEvents` inside a plugin) refer to related objects, but mostly the attributes correspond 1 to 1 to the object properties so that any valid object attribute may be specified as a DocBlock attribute, e.g. @property_preprocess for a Snippet or @templatename for a Template.  The most common attributes are shown below.
 
 == Examples ==
 
 === Chunks ===
 
-* **Directory** : core/components/<namespace>/elements/chunks/
-* **Filename** : anything, e.g. x.tpl, mychunk.chunk.html, zzz.php
+* **Default Directory** : `elements/chunks/`
+* **Filename** : _no restrictions_, e.g. x.tpl, mychunk.chunk.html, zzz.php
 
 Example
 
@@ -30,9 +30,8 @@ Example
 
 === Snippets ===
 
-* **Directory** : core/components/<namespace>/elements/snippets/
+* **Default Directory** : `elements/snippets/`
 * **Filename** : .php files
-* **Contents** : PHP code
 
 Example
 
@@ -47,7 +46,7 @@ Example
 
 === Plugins ===
 
-* **Directory** : core/components/<namespace>/elements/plugins/
+* **Default Directory** : `elements/plugins/`
 * **Filename** : any PHP file
 
 Example 
@@ -62,8 +61,8 @@ The @PluginEvents attribute is special: you can include a comma-separated list o
 
 === Templates ===
 
-* **Directory** : core/components/<namespace>/elements/templates/
-* **Filename** : anything, e.g. x.tpl, mychunk.template.html, zzz.php
+* **Default Directory** : `elements/templates/`
+* **Filename** : _no restrictions_, e.g. x.tpl, mychunk.template.html, zzz.php
 
 Example
 
@@ -83,9 +82,9 @@ When Referencing TVs, you can use the @TVs attribute and comma-separate the name
 
 === Template Variables ===
 
-Template Variables do not use the DocBlock syntax because it simply is not a good fit for the complex data that a TV definition represents.  A TV definition more closely resembles https://github.com/craftsmancoding/repoman/wiki/Seed-Data[Seed Data] in that it exists as a PHP array.
+Template Variables do not use the DocBlock syntax because it simply is not a good fit for the complex data that a TV definition represents.  In Repoman, a TV is defined as https://github.com/craftsmancoding/repoman/wiki/Seed-Data[Seed Data]: this is more appropriate as its data is a complex array.  
 
-WARNING: The file name is important! It must match the TV name _exactly_ (it is case sensitive).
+WARNING: The file name is important! It must match the TV "name" attribute _exactly_ (it is case sensitive).  E.g. if the "name" attribute is "foo", then the file must be named `foo.php`.
 
     <?php
     return array(
@@ -104,7 +103,7 @@ WARNING: The file name is important! It must match the TV name _exactly_ (it is 
 
 == Special Attributes ==
 
-Sometimes you don't want an element to be imported as a MODX object, for example if you are using MODX Chunks to format output of a Custom Manager Page.  Saving the Chunk inside of elements/chunks/ might be the most logical location, but you don't want to clutter the MODX manager with Chunks that should not be editable by the user.
+Sometimes you don't want an element to be imported as a MODX object, for example if you are using MODX Chunks to format output of a Custom Manager Page (i.e. it should not be made available to other Snippets).  Maybe saving the Chunk inside of `elements/chunks/` might be the most logical location, but you don't want to clutter the MODX manager with Chunks that should not be editable by the user.
 
 * **@no_import** - if set, the element will not be imported.
 
