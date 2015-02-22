@@ -2,7 +2,7 @@ Repoman makes MODX Revo development easier because it introduces some simple con
 
 === Constants: core_path, assets_url, and assets_path ===
 
-Throughout your code, you should never hard-code the MODX_CORE_PATH or the MODX_ASSETS_URL.  Instead, your code should first look for a local development version of your package, and if that's not available, then fall back to the standard location used by installed packages.  This allows your code to be flexible and run both in dev environments and in production environments.
+Throughout your code, you should *never hard-code* the `MODX_CORE_PATH` or the `MODX_ASSETS_URL`.  Instead, your code should first look for a local development version of your package, and if that's not available, then fall back to the standard location used by installed packages.  This allows your code to be flexible and run both in dev environments and in production environments.
 
 ==== core_path ====
 
@@ -13,7 +13,7 @@ Use the following pattern in your code:
     $core_path = $modx->getOption('mypkg.core_path','',MODX_CORE_PATH.'components/mypkg/');
     require_once $core_path.'some/file.php';
 
-WARNING: Here you have to hard-code your package's namespace because it is used as a sub-directory inside of the "core/components/" directory.
+WARNING: Here you have to hard-code your package's namespace because it will get installed intoa sub-directory inside of the "core/components/" directory.
 
 ==== assets_path ====
 
