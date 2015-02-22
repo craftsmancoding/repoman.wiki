@@ -71,4 +71,4 @@ However, Repoman allows the use of a simplified directory structure would put ou
 
 WARNING: Remember to run `composer dump-autoload` after editing your composer.json's autoload configuration.
 
-See the dedicated page on [Autoloading].
+See the dedicated page on [[Autoloading]].
