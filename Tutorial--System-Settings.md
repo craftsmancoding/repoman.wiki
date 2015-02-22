@@ -36,11 +36,15 @@ return array(
 From the [[Seed-Data]] docs, the format for the seed data file names is this:
 
 ```
-[ordering_prefix.]classname[.identifier].[php|json]
+[ordering_prefix.]classname.[php|json]
 ```
 
-We can add one or 
+We can add one or many objects to a single seed file.  For example, you could create two separate files:
 
+* `model/seeds/formatting_string.modSystemSetting.php`
+* `model/seeds/templates.modSystemSetting.php`
+
+The `ordering_prefix` can be used to help you identify each file, and you can use it to determine which file will get loaded first (files are parsed alphabetically).
 
 ## xTypes
 
@@ -58,7 +62,35 @@ The xType determines what kind of form field will be visible when a user edits t
 * `modx-combo-rte` : like the textarea, but with formatting controls
 * `modx-combo-context` : allows user to select a context
 
-There are others.  Bob Ray has documented a full list of [available xTypes](http://bobsguides.com/xtype-list.html).
+There are others: Bob Ray has documented a full list of [available xTypes](http://bobsguides.com/xtype-list.html).
+
+## Lexicon Translations
+
+You should furnish translations of the names and descriptions of your System Settings.  Create a file `default.inc.php` inside of `lexicon/en/` (or substitute the appropriate language locale abbreviation).  The naming convention for your lexicon keys is
+
+* **Name:** `setting_{system_setting_key}`
+* **Description:** `setting_{system_setting_key}_desc`
+
+**REMEMBER:** each System Setting requires 2 lexicon entries!
+
+Here is an example of the lexicon entries corresponding to the `gmarker.formatting_string` System Setting:
+
+````
+$_lang['setting_gmarker.formatting_string'] = 'Formatting String';
+$_lang['setting_gmarker.formatting_string_desc'] = 'Assemble all the Template Variables so that when they are parsed they will contain a valid address that you could conceivably type into a Google Maps search field.';
+````
+
+## Custom Seed Locations
+
+If necessary, you can define multiple directories to contain your seed data.  This can be useful, for example, if you need to use one set of data for development and a different data set for production.  Your [[composer.json]] should define the appropriate path(s) for production:
+
+```
+"extra": {
+   "seeds_path": ["model/seeds/prod"]
+}
+```
+
+You can manually load the seed data in other directories by supplying a path to the `--seeds_path` argument.
 
 ## System Settings Added by Repoman
 
