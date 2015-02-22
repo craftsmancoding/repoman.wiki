@@ -43,4 +43,29 @@ This should connect your local directory with the remote repository hosted on Gi
 
 Once you've got your version control ironed out, you'll want to have a look about the files in this sample repository.  You could install it as-is into your site using Repoman, but it'd be nicer if you customized things first.
 
-E.g. edit the Snippet name and edit the code and what it does!  Edit the template, or remove it altogether!
+E.g. edit the Snippet name and edit the code and what it does!  Edit the template, or remove it altogether!  The starter project is meant to be tinkered with.
+
+If you want to create your own Snippet, for example, you will want to follow Repoman's conventions.
+
+* **Save your Snippet file inside of `elements/snippets/`**
+* **Save it using a PHP file extension`.**
+* **Add a DocBlock that includes the Snippet's name and description**
+
+Sample [DocBlock](DocBlocks)
+````
+<?php
+/**
+ * @name Date
+ * @description This Snippet prints the current date.
+ *
+ * SNIPPET PARAMETERS:
+ *
+ * &format (string) any viable formatting string to be passed to php's date function.
+ *
+ * USAGE:
+ *
+ * [[Date? &format=`Y-m-d H:i:s`]]
+ *
+ */
+
+```
