@@ -18,11 +18,11 @@ This is an array: you can define multiple sources of seed data.  The values defi
 
 The syntax for naming your files containing seed data is this:
 
-`[ordering_prefix.]classname[.identifier].[php|json]`
+`[ordering_prefix.]classname.[php|json]`
 
 For example, if you want to install a MODX page in your project, you would name your file **modResource.php**  Each file may contain a single array representing one object, or it may contain an array of arrays representing a collection of objects.  
 
-Optionally, you can use an identifier in your file names.  This can help you keep your files organized.
+Optionally, you can use an ordering prefix in your file names.  This can help you keep your files organized and importantly, it can help enforce the order in which they are loaded (this is important in certain situations).
 
 You can store seed data as JSON, but usually it is only used when you export existing data.  JSON syntax errors are much harder to track down, so it is recommended to use PHP files for seed data.
 
