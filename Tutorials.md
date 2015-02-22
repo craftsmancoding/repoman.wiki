@@ -2,6 +2,7 @@
 * [Building a New Project](Tutorial--Building-a-New-Project)
 * [Adding System Settings](Tutorial--System Settings)
 * [Templates and TVs](Tutorial--Templates and TVs)
+* [Resources](Tutorial--Resources)
 * [Converting to Repoman](Tutorial--Converting-to-Repoman)
 * [Custom Database Tables](Tutorial--Custom-Database-Tables)
 * [Custom Manager Pages](Tutorial--Custom-Manager-Page)
