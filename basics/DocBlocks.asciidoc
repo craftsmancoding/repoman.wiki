@@ -8,7 +8,7 @@ Inside Repoman, "DocBlocks" refer to blocks of documentation, the syntax loosely
      */
 
 
-Although thorough documentation of your code is encouraged, these DocBlocks comments serve an important function when they are parsed by Repoman: they define object attributes.  This saves time and it ensures that your Elements have better documentation (win-win!).  This only applies to MODX Elements: Snippets, Chunks, Plugins, Templates (TVs are handled more elegantly as [Seed-Data]).
+Although thorough documentation of your code is encouraged, these DocBlocks comments serve an important function when they are parsed by Repoman: they define object attributes.  This saves time and it ensures that your Elements have better documentation (win-win!).  This only applies to MODX Elements: Snippets, Chunks, Plugins, Templates (TVs are handled more elegantly as https://github.com/craftsmancoding/repoman/wiki/Seed-Data[Seed Data]).
 
 Only the _first_ comment block is considered when DocBlocks are parsed by Repoman, and certain standard DocBlock attributes are ignored (e.g. @param, @return, @author, etc.).  Some special attributes (e.g. `@PluginEvents` inside a plugin) refer to related objects, but mostly the attributes correspond 1 to 1 to the object properties so that any valid object attribute may be specified as a DocBlock attribute, e.g. @property_preprocess for a Snippet or @templatename for a Template.  The most common attributes are shown below.
 
