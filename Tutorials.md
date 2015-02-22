@@ -1,6 +1,7 @@
 * [Autoloading](Tutorial--Autoloading)
 * [Building a New Project](Tutorial--Building-a-New-Project)
 * [Adding System Settings](Tutorial--System Settings)
+* [Adding System Settings](Tutorial--Templates and TVs)
 * [Converting to Repoman](Tutorial--Converting-to-Repoman)
 * [Custom Database Tables](Tutorial--Custom-Database-Tables)
 * [Custom Manager Pages](Tutorial--Custom-Manager-Page)
