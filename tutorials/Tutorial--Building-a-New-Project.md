@@ -48,10 +48,10 @@ E.g. edit the Snippet name and edit the code and what it does!  Edit the templat
 If you want to create your own Snippet, for example, you will want to follow Repoman's conventions.
 
 * **Save your Snippet file inside of `elements/snippets/`**
-* **Save it using a PHP file extension`.**
+* **Save it using a PHP file extension.**
 * **Add a DocBlock that includes the Snippet's name and description**
 
-Sample [DocBlock](DocBlocks)
+Sample [DocBlock](DocBlocks) inside of `elements/snippets/Date.php`
 ````
 <?php
 /**
