@@ -8,7 +8,7 @@ WARNING: You should **never** hard-code your assets url in any MODX template or 
 
 ## Template
 
-Your template can be a regular MODX template, we just add a Repoman [DocBlocks](DockBlock) to define the `@templatename` and `@description` attributes.  
+Your template can be a regular MODX template, we just add a Repoman [DocBlock](DockBlocks) to define the `@templatename` and `@description` attributes.  
 
 When attaching TVs, note that we make use of a special `@TVs` attribute.  The names of the TVs should match _exactly_ the file names you define in the next section.  The order of the TVs will affect the ordering of the TVs on your template.
 
