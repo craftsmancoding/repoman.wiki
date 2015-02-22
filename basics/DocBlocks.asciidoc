@@ -85,9 +85,9 @@ When Referencing TVs, you can use the @TVs attribute and comma-separate the name
 * **Default Directory** : `elements/tvs/`
 * **Filename** : `{tvname}.php`
 
-Template Variables do not use the DocBlock syntax because it simply is not a good fit for the complex data that a TV definition represents.  In Repoman, a TV is defined as https://github.com/craftsmancoding/repoman/wiki/Seed-Data[Seed Data]: this is more appropriate as its data is a complex array.  
+Template Variables do not use the DocBlock syntax because it simply is not a good fit for the complex data that a TV definition represents.  In Repoman, a TV is defined as https://github.com/craftsmancoding/repoman/wiki/Seed-Data[Seed Data]: this is more appropriate as its data is a complex array.  The only difference is that TVs are defined in the `elements/tvs/` directory and not in the regular seed data directory.
 
-WARNING: The file name is important! It must match the TV "name" attribute _exactly_ (it is case sensitive).  E.g. if the "name" attribute is "foo", then the file must be named `foo.php`.
+WARNING: The file name is important! It must match the TV "name" attribute _exactly_ (it is case sensitive).  E.g. if the "name" attribute is "foo", then the file must be named `elements/tvs/foo.php`.
 
     <?php
     return array(
