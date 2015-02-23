@@ -54,7 +54,7 @@ return array(
         'params' => '',
         'handler' => '',
         'permissions' => '',
-        'namespace' => 'modxbackup'
+        'namespace' => 'yournamespace'
     ),
 );
 ?>
