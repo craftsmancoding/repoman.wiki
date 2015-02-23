@@ -113,8 +113,9 @@ MODX allows you to define properties on any Element (and optionally to use prope
 === Types ===
 
 * textfield
-* combo-boolean
+* combo-boolean (a yes-no dropdown)
 * list  (relies on the "options" argument).
+* textfield (integer)
 
 == Special Attributes ==
 
