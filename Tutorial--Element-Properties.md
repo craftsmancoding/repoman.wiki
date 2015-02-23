@@ -31,6 +31,8 @@ return rand(1,$max);
 
 Here we have defined a basic text field and set a default value of 10.  This is not strict PHPDoc syntax, but it is easy to read and follow.
 
+WARNING: The `@param` definition must fit on one line: no returns.
+
 You can also define lists of options for any property.
 
 ````
