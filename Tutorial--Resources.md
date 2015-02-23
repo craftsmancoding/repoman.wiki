@@ -136,9 +136,9 @@ It's important here that we are defining ways to identify objects _without_ prim
 If you're paying close attention here, you should notice a couple problems with the above solution:
 
 1. What happens if I want _multiple_ resources to use the same template?
-2. Defining a template inside a PHP array makes it very difficult to edit it.
+2. Defining a template inside a PHP array makes it very difficult to edit.
 
-You _could_ define the relationship the other way around: you could create a `modTemplate.php` seed file and define an array of `Resources`.  But there is an easier solution that solves both problems. 
+You _could_ define the relationship the other way around: you could create a `modTemplate.php` seed file and define an array of `Resources`.  But there is an easier solution that solves both the above problems. 
 
 Define your `Template` attribute so that it references only the `templatename` of an existing template (i.e. a template you created normally as an Element).
 
@@ -177,8 +177,8 @@ return array
 
 This will trigger Repoman to look for an existing template by the name of "yourTemplate" so long as you have defined your relations in your `composer.json` build_attributes:
 
+
 ````
-```
   "extra": {
     "build_attributes":{
       "modResource": {
@@ -195,4 +195,4 @@ This will trigger Repoman to look for an existing template by the name of "yourT
       }
     }
   }
-```
+````
