@@ -1,5 +1,6 @@
 * [Autoloading](Tutorial--Autoloading)
 * [Building a New Project](Tutorial--Building-a-New-Project)
+* [Adding Element Properties](Tutorial--Element Properties)
 * [Adding System Settings](Tutorial--System Settings)
 * [Templates and TVs](Tutorial--Templates and TVs)
 * [Resources](Tutorial--Resources)
