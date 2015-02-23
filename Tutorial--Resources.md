@@ -100,6 +100,8 @@ return array
 /*EOF*/
 ````
 
+## Defining Relations: build_attributes
+
 Running `php repoman install` at this point will likely generate an error: 
 
 ```
@@ -127,3 +129,70 @@ If you follow the examples on the [[composer.json]] page and read-up on Repoman'
   }
 ```
 
+It's important here that we are defining ways to identify objects _without_ primary keys. In the above configuration we are instructing Repoman to identify resources by their `alias` and templates by their `templatename` -- see the "unique_key" parameter.  Depending on your needs, you may need to identify your objects using different columns ("unique_key" does accept an array).
+
+## Problems and Solutions
+
+If you're paying close attention here, you should notice a couple problems with the above solution:
+
+1. What happens if I want _multiple_ resources to use the same template?
+2. Defining a template inside a PHP array makes it very difficult to edit it.
+
+You _could_ define the relationship the other way around: you could create a `modTemplate.php` seed file and define an array of `Resources`.  But there is an easier solution that solves both problems. 
+
+Define your `Template` attribute so that it references only the `templatename` of an existing template (i.e. a template you created normally as an Element).
+
+Your `model/seeds/modResource.php` file ends up looking something like this:
+
+````
+<?php
+return array
+(
+    'type' => 'document',
+    'contentType' => 'text/html',
+    'pagetitle' => 'Cup of Coffee',
+    'longtitle' => 'This is my big cup of coffee',
+    'description' => 'Roasted and ground high in the mountains....',
+    'alias' => 'coffee',
+    'published' => 1,
+    'parent' => 0,
+    'isfolder' => 0,
+    'introtext' => 'Brief summary here',
+    'content' => 'All my content goes here',
+    'Template' => array(
+        'templatename' => 'yourTemplate',
+    ),
+    'menuindex' => 0,
+    'searchable' => 1,
+    'menutitle' => 'Coffee',
+    'class_key' => 'modDocument',
+    'context_key' => 'web',
+    'content_type' => 1,
+    'uri' => 'coffee',
+    'uri_override' => 0,
+    'show_in_tree' => 1,
+);
+/*EOF*/
+````
+
+This will trigger Repoman to look for an existing template by the name of "yourTemplate" so long as you have defined your relations in your `composer.json` build_attributes:
+
+````
+```
+  "extra": {
+    "build_attributes":{
+      "modResource": {
+        "preserve_keys":true,
+        "update_object":true,
+        "unique_key":"alias",
+        "related_object_attributes": {
+          "Template": {
+            "preserve_keys":true,
+            "update_object":true,
+            "unique_key":"templatename"
+          }
+        }
+      }
+    }
+  }
+```
