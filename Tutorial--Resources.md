@@ -4,7 +4,9 @@ Repoman tries to handle these complex relationships automatically whenever it ca
 
 # Simple Resources as Seed Data
 
-MODX pages (i.e. resources) are represented by [[Seed-Data]].  It can be useful to use Repoman's [[graph]] function to get a reference of all the available fields:
+MODX pages (i.e. resources) are represented by [[Seed-Data]].  Any time we use seed data, we need to specify the *build_attributes* in our `composer.json` so Repoman knows how to handle the objects without needing to know the primary key. 
+
+It can be useful to use Repoman's [[graph]] function to get a reference of all the available fields:
 
 ```
 php repoman graph modResource
@@ -43,7 +45,21 @@ return array
 /*EOF*/
 ```
 
-When you run `php repoman install`, this will cause the resource to be imported, but you'll notice that no template is set (indeed, it is commented out).  You _could_ add a primary key integer to the `template` attribute, but that would not be guaranteed to work on every installation.  You need a way to relate this specific resource to a specific template _without_ a primary key.  Hmmmm.... tricky.
+In your `composer.json` file, you will need to define a section in the "extra" node for "build_attributes".  In it, you will define the "unique_key", which determines which field will uniquely identify your resources.  Good candidates for this field would be the "alias" or "uri" field.
+
+````
+"build_attributes": {
+    "modResource": {
+        "preserve_keys": true,
+        "update_object": true,
+        "unique_key": "alias"
+    }
+}
+````
+
+WARNING: If you do not define "build_attributes" for the modResource class in your `composer.json`, each resource imported will be imported as resource 1!
+
+When you run repoman [[install]] or [[update]], this will cause the resource to be imported, but you'll notice that no template is set (indeed, it is commented out).  You _could_ add a primary key integer to the `template` attribute, but that would not be guaranteed to work on every installation.  You need a way to relate this specific resource to a specific template _without_ a primary key.  Hmmmm.... tricky.
 
 ## Relating a Resource to a Template
 
