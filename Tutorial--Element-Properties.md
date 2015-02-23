@@ -51,6 +51,29 @@ The "options" are a JSON array, corresponding to the stored value : visible text
 
 Any time you change the properties of your Snippet, you must run `repoman update`.  Unlike changes to the main content block which is handled by MODX because it includes the file, the properties are only parsed during an [[install]] or [[update]] operation.
 
+## Property Sets
+
+Property sets can be handled as regular [[Seed-Data]].  Define a seed object file for the `modPropertySet` class, e.g. named `model/seeds/modPropertySet.php` and containing keys for "name","description", and an array of "properties".
+
+````
+<?php
+return array(
+    array(
+        'name' => 'MyPropertySet',
+        'description' => 'Example here',
+        'properties' => array(
+            array(
+                'name' => 'includeTVs',
+                'desc' => 'Indicates if TemplateVar values should be included',
+                'type' => 'combo-boolean',
+                'options' => '',
+                'value' => false,
+            ),
+        )
+);
+/*EOF*/
+````
+
 
 ## See Also 
 
