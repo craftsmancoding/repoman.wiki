@@ -108,14 +108,14 @@ WARNING: The file name is important! It must match the TV "name" attribute _exac
 
 MODX allows you to define properties on any Element (and optionally to use property sets to group them together).  You can define properties on your Elements by defining `@param` attributes in your DocBlock.  The syntax must be:
 
-     @param type $paramName description [default="Default Value", [[options=mixed]]
+     @param type $paramName description [default="Default Value"] [options=mixed]
 
 === Types ===
 
-* textfield
-* combo-boolean (a yes-no dropdown)
+* string (also textfield)
+* boolean (also bool, combo-boolean)
+* integer (also numberfield)
 * list  (relies on the "options" argument).
-* numberfield (integer)
 
 == Special Attributes ==
 
