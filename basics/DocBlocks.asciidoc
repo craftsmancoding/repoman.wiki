@@ -117,6 +117,22 @@ MODX allows you to define properties on any Element (and optionally to use prope
 * integer (also numberfield)
 * list  (relies on the "options" argument).
 
+== Options ==
+
+The options argument is usually used to provide an array of values (for a list option).  This should be a JSON array or hash.
+
+Simple array:
+
+````
+[options=["asc","desc"]]
+````
+
+Hash (key/value pairs where key is stored in the database, value is displayed to the user):
+
+````
+[options={"asc":"Ascending","desc":"Descending"}]
+````
+
 == Special Attributes ==
 
 Sometimes you don't want an element to be imported as a MODX object, for example if you are using MODX Chunks to format output of a Custom Manager Page (i.e. it should not be made available to other Snippets).  Maybe saving the Chunk inside of `elements/chunks/` might be the most logical location, but you don't want to clutter the MODX manager with Chunks that should not be editable by the user.
