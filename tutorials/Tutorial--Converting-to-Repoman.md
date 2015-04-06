@@ -2,6 +2,8 @@ If you've grown frustrated of maintaining your MODX projects using the conventio
 
 ## Converting Someone Else's Extra 
 
+Follow along with this screencast: https://www.youtube.com/watch?v=Ct4uUI8rJ_M
+
 1. Fork repo in github
 2. Clone YOUR copy to your local computer
 3. Reference the original repo so your fork stays up to date with it:
