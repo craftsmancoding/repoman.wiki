@@ -71,5 +71,8 @@ Because its laborious to pass the package parameter via the command-line, it's r
 
     php repoman export /path/to/my/repo --classname=modPlugin '--graph={"Events":{}}' '--where={"name":"Bloodline"}' --target=prod
 
+### Exporting Resource(s)
+
+    php repoman export /path/to/my/repo --classname=modResource ''--where={"id:IN":["100","201"]}' --target=dev
 
 See Also: http://rtfm.modx.com/xpdo/2.x/class-reference/xpdoquery/xpdoquery.where
